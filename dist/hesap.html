@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SuVita • Klinik katkı hesabı</title>
+<style>
+*{box-sizing:border-box}body{background:#eff5f3;color:#102e36;font:16px/1.5 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}main{max-width:1050px;padding:22px;margin:auto}header,.row,.tag{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding-bottom:19px;border-bottom:1px solid #cedfda}.logo{background:#006b61;border-radius:10px;display:grid;place-items:center;height:34px;width:34px;color:white;font:bold 26px/1 system-ui}header b{font-size:21px;letter-spacing:-1px}button{border:1px solid #b9d4cc;border-radius:12px;background:transparent;font:inherit;font-size:14px;font-weight:600;padding:10px 14px;color:#07594f;cursor:pointer}button:hover{background:#d1ede2}h1{margin:24px 0 8px;font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-1.35px}p{margin:0 0 18px;color:#455f65}article{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:18px}section,aside{padding:24px;border-radius:22px;background:white}aside{background:#102e36;color:white;position:sticky;top:18px}h2{font-size:20px;margin:0 0 15px;letter-spacing:-.4px}h3{font-size:14px;font-weight:650;margin:23px 0 7px;color:#006b61}label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:11px 0;font-size:14px}input{width:111px;min-width:88px;padding:10px 6px;background:#f3f8f6;border:1px solid #c5dcd4;border-radius:9px;text-align:right;font-size:16px;font-weight:600;color:#005e56}input:invalid{border-color:#c34831}small,footer,details{display:block;color:#4b686e;font-size:13px}aside small{color:#c1dad7}aside .row{border-bottom:1px solid #335059;padding:11px 0;font-size:14px}aside .row b{text-align:right}#delta{display:block;color:#a3f4d5;line-height:1.15;font-size:clamp(32px,5vw,47px);letter-spacing:-1.4px;overflow-wrap:anywhere;margin:5px 0 12px}.chip{font-size:12px;letter-spacing:1.3px;text-transform:uppercase;font-weight:700;color:#a3f4d5}#msg{color:#f9dc8a;font-size:15px}aside div.track{background:#38555d;margin:13px 0 8px;height:9px;border-radius:6px}#meter{height:9px;background:#a3f4d5;border-radius:6px;transition:width .3s}details{padding:16px 0}summary{cursor:pointer;font-weight:650;color:#07594f}footer{padding-bottom:20px}details p{margin:10px 0 0}#status{font-size:13px;color:#8a4e15}#warning{color:#ffd38f}
+@media(max-width:750px){main{padding:15px}article{display:flex;flex-direction:column}section,aside{width:100%;padding:19px}aside{position:static}.tag{gap:7px}header b{font-size:19px}button{font-size:13px}#status{display:block;margin-top:12px}h1{margin-top:15px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media print{main{padding:0}aside{position:static}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}button{display:none}article{display:grid}section,aside{padding:13px}input{padding:4px}label{margin:5px 0}h3{margin-top:10px}}
+</style></head>
+<body><main><header><div class="tag"><span class="logo">+</span><b>SuVita</b></div><button type="button" id="reset">Örneğe dön</button></header>
+<h1>Kaç ek ziyaret maliyeti karşılar?</h1><p>İlk yıl için birlikte hesaplayın. <span id="status">Örnek senaryo · Klinik verisi değildir.</span></p>
+<article><section><h2>Varsayımlar</h2>
+<form id="inputs" autocomplete="off">
+<label>Kurulum ve ilk ay (TL)<input id="setup" type="number" min="0" max="9999999" required value="9900" inputmode="numeric"></label>
+<label>2. aydan itibaren aylık destek (TL)<input id="fee" type="number" min="0" max="9999999" required value="1250" inputmode="numeric"></label>
+<label>Mesaj ve diğer aylık ek giderler (TL)<input id="extra" type="number" min="0" max="9999999" required value="300" inputmode="numeric"></label>
+<h3>Ziyaretlerin etkisi</h3>
+<label>Ziyaret başına kalan tutar (TL)<input id="margin" type="number" min="0" max="9999999" required value="600" inputmode="numeric"></label>
+<small>Tahsilattan değişken giderleri çıkarın. Aynı maliyeti iki kez düşmeyin.</small>
+<label>Ayda gerçekten eklenen ziyaret<input id="visits" type="number" min="0" max="99999" required value="4" inputmode="numeric"></label>
+<small>Normalde gelecek hastaları ve başka bir randevunun yerini alan işlemleri hariç tutun.</small>
+<h3>Ekibin zamanı</h3>
+<label>Ayda azalan görüşme sayısı<input id="calls" type="number" min="0" max="99999" required value="60" inputmode="numeric"></label>
+<label>Görüşme süresi (dakika)<input id="length" type="number" min="0" max="1440" required value="3" inputmode="numeric"></label>
+<label>Yeni iş yükü (dakika/ay)<input id="work" type="number" min="0" max="9999999" required value="120" inputmode="numeric"></label>
+</form></section>
+<aside aria-live="polite"><div id="warning" hidden>Tüm alanlara sıfır veya daha büyük, geçerli bir tam sayı girin.</div><div id="report"><span class="chip">İlk yıl • Katkı eksi maliyet</span><strong id="delta"></strong><p id="msg"></p>
+<div class="row"><span>Hizmet bedeli</span><b id="service"></b></div>
+<div class="row"><span>Diğer ek giderler</span><b id="extras"></b></div>
+<div class="row"><span>Toplam yıllık maliyet</span><b id="total"></b></div>
+<div class="row"><span>Ek ziyaret katkısı</span><b id="gain"></b></div>
+<div class="row"><span>Başa baş için yıllık ziyaret</span><b id="threshold"></b></div>
+<div class="track"><div id="meter"></div></div><small id="meterlabel"></small>
+<div class="row" style="margin-top:20px"><span>Net zaman etkisi / ay</span><b id="hours"></b></div>
+<small style="margin-top:12px">Zaman tasarrufu nakit kazanca eklenmedi. Eksi değer ek iş yükü anlamına gelir.</small></div></aside></article>
+<details open><summary>Hesaplama ve sınırlar</summary><p>İlk yıl maliyeti kurulum, 11 aylık destek ve 12 aylık ek gider toplamıdır. Yıllık katkı, aylık ek ziyaret sayısı × 12 × ziyaret başına kalan tutardır. Gereken yıllık ziyaret sayısı yukarı yuvarlanır. Tüm tutarları aynı vergi bazında girin.</p><p>Bu bir senaryo hesabıdır. Aylık etkinin ilk aydan itibaren sabit kaldığını varsayar. Kapasite, yaz sezonu ve devreye alma süresini dikkate alarak yıllık ortalamayı girin. Sonuç klinik net kârı veya gelir garantisi değildir.</p></details>
+<footer>Bu dosya çevrimdışı çalışır. Girdiler kaydedilmez veya gönderilmez. Yalnızca toplu sayılar kullanın.</footer></main>
+<script>
+const el=k=>document.getElementById(k), form=el('inputs'), fmt=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:2}),money=n=>fmt(n)+' TL';
+function model(a,b,c,m,n,q,d,t){
+ const service=a+11*b,extras=12*c,total=service+extras,gain=12*m*n,delta=gain-total,threshold=total===0?0:m>0?Math.ceil(total/m):null;
+ return {service,extras,total,gain,delta,threshold,hours:(q*d-t)/60};
+}
+function calc(changed){
+ el('status').textContent=changed?'Düzenlenmiş senaryo · Tahmini değerler.':'Örnek senaryo · Klinik verisi değildir.';
+ const ok=form.checkValidity();el('warning').hidden=ok;el('report').hidden=!ok;if(!ok)return;
+ const r=model(...Array.from(form.elements,x=>x.valueAsNumber));
+ for(const k of ['service','extras','total','gain','delta'])el(k).textContent=(k==='delta'&&r[k]>0?'+':'')+money(r[k]);
+ el('delta').style.color=r.delta<0?'#ffd38f':'#a3f4d5';
+ el('threshold').textContent=r.threshold===null?'Ulaşılamaz':fmt(r.threshold);
+ el('hours').textContent=fmt(r.hours)+' saat';
+ el('msg').textContent=r.threshold===null?'Ziyaretten katkı kalmadığı için maliyet karşılanamaz.':!r.total?'Bu senaryoda ek maliyet yok.':('Ayda ortalama '+fmt(r.threshold/12)+' ek ziyaret gerekir. '+(r.delta<0?'Bu senaryo maliyeti karşılamıyor.':r.delta===0?'Tam başa baş.':'Bu senaryo maliyeti karşılıyor.'));
+ el('meter').style.width=(r.total?Math.min(100,100*r.gain/r.total):100)+'%';
+ el('meterlabel').textContent=r.total?'Ek katkının maliyeti karşılama oranı %'+fmt(100*r.gain/r.total):'Maliyet sıfır olduğu için oran hesaplanmadı.';
+}
+form.onsubmit=e=>e.preventDefault();form.oninput=()=>calc(true);el('reset').onclick=()=>{form.reset();calc(false)};calc(false)
+</script></body></html>
