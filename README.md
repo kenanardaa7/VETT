@@ -6,14 +6,14 @@ Veteriner kliniklerine hizmet paketi olarak sunulacak sistemin tıklanabilir dem
 
 | Dosya | Ne | Kimin için |
 |---|---|---|
-| `dist/sahip.html` | **Hayvan sahibi uygulaması ve tüm modüller.** NFC künye, dijital sağlık karnesi, kayıp modu, kapıdaki QR, klinik paneli, tanıtım araçları. 65 özellik, 17 ekran; her özelliğin "ne işe yarar, hangi yükü kaldırır" açıklaması var. | Satış görüşmesi, hayvan sahibi deneyimi |
-| `dist/index.html` | **Akıllı takip merkezi.** Takip, gecikme, devir, aile okudu onayı, geri arama, yeni randevu, katkı raporu ve CSV. | Klinik ekibinin günlük işi |
+| `dist/sahip.html` | **Hayvan sahibi uygulaması ve tüm modüller.** NFC künye, dijital sağlık karnesi, kayıp modu, kapıdaki QR, klinik paneli, tanıtım araçları. 81 özellik, 18 ekran; GPT'nin takip ve yapay zekâ özellikleri de içinde. Her özelliğin "ne işe yarar, hangi yükü kaldırır" açıklaması var. | Satış görüşmesi, hayvan sahibi deneyimi |
+| `dist/index.html` | **Akıllı takip merkezi (tam sürüm).** Takip, gecikme, devir, aile okudu onayı, geri arama, yeni randevu, katkı raporu ve CSV. | Klinik ekibinin günlük işi |
 
 Güncel interaktif demo (takip merkezi): https://suvita-klinik.kenanardatanju.chatgpt.site
 
 ## Dokümanlar
 
-- [Özellik listesi](docs/OZELLIKLER.md): 78 ayrı özellik, uygulamanın kendi verisinden üretildi.
+- [Özellik listesi](docs/OZELLIKLER.md): 81 özellik, uygulamanın kendi verisinden üretildi.
 - [Rakip ve pazar analizi](docs/RAKIP-ANALIZI.md): doğrulanan ve doğrulanamayan rakip bilgileri, mevzuat bulguları, kaynaklar.
 - [Yol haritası](docs/YOL-HARITASI.md): sürümler, GPT'nin 50 maddesinin durumu, ilk ay için öneri.
 

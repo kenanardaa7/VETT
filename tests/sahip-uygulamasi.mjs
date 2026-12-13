@@ -20,9 +20,9 @@ test('Sahip uygulamasının betiği hatasız derlenir', () => {
   assert.doesNotThrow(() => new vm.Script(script))
 })
 
-test('En az 65 özellik, her biri yedi alanlı', () => {
-  assert.ok(FEAT.length >= 65, `özellik sayısı ${FEAT.length}`)
-  for (const f of FEAT) assert.equal(f.length, 7, f[3])
+test('En az 81 özellik, her biri yedi alanlı (sekizinci alan Yeni etiketi)', () => {
+  assert.ok(FEAT.length >= 81, `özellik sayısı ${FEAT.length}`)
+  for (const f of FEAT) assert.ok(f.length === 7 || f.length === 8, f[3])
 })
 
 test('Özellik kimlikleri benzersiz', () => {
@@ -52,13 +52,14 @@ test('Her ekranın açıklaması ve en az bir özelliği var', () => {
   }
 })
 
-test('Konuşmada ve araştırmada kararlaştırılan özellikler kaybolmadı', () => {
-  const names = FEAT.map(f => f[3]).join('|')
-  const required = ['NFC künye', 'Dijital sağlık karnesi', 'Aşı geri sayımı', 'Yatan hasta', 'Ameliyat sonrası',
-    'Cinse özel', 'Beslenme programı', 'Egzersiz programı', 'Mama ve ürün siparişi', 'Kayıp hayvan modu',
-    'Kapıdaki QR', 'WhatsApp otomatik asistan', 'Yaz sezonu', 'kazanç hesabı', 'Personel yetkileri', 'KVKK',
-    'Google reklamı', 'Instagram', 'Barınak', 'PETVET kaydı', 'E-reçete', 'Sigorta', 'Vefat',
-    'Akıllı takip merkezi', 'Resmi WhatsApp', 'Duyuru ve reklam uyumu', 'Asgari ücret tarifesi']
+test('Konuşmada, araştırmada ve GPT sürümünde kararlaştırılan özellikler kaybolmadı', () => {
+  const names = FEAT.map(f => f[3]).join('|').toLocaleLowerCase('tr')
+  const required = ['nfc künye', 'dijital sağlık karnesi', 'aşı geri sayımı', 'yatan hasta', 'ameliyat sonrası',
+    'cinse özel', 'beslenme programı', 'egzersiz programı', 'mama ve ürün siparişi', 'kayıp hayvan modu',
+    'kapıdaki qr', 'whatsapp otomatik asistan', 'yaz sezonu', 'kazanç hesabı', 'personel yetkileri', 'kvkk',
+    'google reklamı', 'nstagram', 'barınak', 'petvet', 'e-reçete', 'sigorta', 'vefat', 'kayıp ilanı',
+    'ilaç tekrar', 'fatura', 'takip merkezi', 'resmi whatsapp', 'duyuru ve reklam uyumu', 'asgari ücret tarifesi',
+    'günlük brifing', 'söz tutma', 'gelmeyen hastaya yeni randevu', 'okudum onayı', 'kedi dostu', 'acil mi']
   for (const r of required) assert.ok(names.includes(r), `${r} eksik`)
 })
 
@@ -68,6 +69,6 @@ test('İki uygulama birbirine bağlı', () => {
 })
 
 test('Kişisel veri uyarıları sayfada duruyor', () => {
-  for (const t of ['örnek', 'teşhis değildir', 'Bakanlığın'])
+  for (const t of ['örnek', 'eşhis koymaz', 'Bakanlı'])
     assert.ok(html.includes(t), `"${t}" ifadesi yok`)
 })

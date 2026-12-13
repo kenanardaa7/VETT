@@ -8,7 +8,7 @@
 |---|---|---|
 | V1 | Randevu ve temel yönetim paneli | Demoda (GPT) |
 | V2 | Akıllı takip merkezi ve performans ölçümü, 20 test | Demoda (GPT) |
-| V3 | Hayvan sahibi uygulaması, dijital karne, NFC deneyimi, kayıp modu, kapı QR'ı, klinik paneli, tanıtım modülleri, araştırmadan gelen 19 özellik, 9 test | **Demoda (bu sürüm)** |
+| V3 | Hayvan sahibi uygulaması, dijital karne, NFC deneyimi, kayıp modu, kapı QR'ı, klinik paneli, tanıtım modülleri, araştırmadan gelen 21 özellik, takip ve yapay zekâ ekranları, 9 test | **Demoda (bu sürüm)** |
 | V4 | Gerçek veritabanı, giriş, kliniğe özel veri alanı, güvenlik | Sıradaki |
 | V5 | WhatsApp Business API, SMS yedeği, otomasyonlar | Planlandı |
 | V6 | Yapay zekâ asistanları | Planlandı |
@@ -67,15 +67,15 @@ Tıbbi teşhis, reçete ve tedavi kararı her zaman hekimde kalır. Yapay zekâ 
 | # | Özellik | Demoda |
 |---|---|---|
 | 21 | AI sekreter | Kural tabanlı WhatsApp asistanı var; yapay zekâ planlandı |
-| 22 | Sesli muayene notu | Planlandı |
-| 23 | AI günlük brifing | Günlük özet ekranı var; yapay zekâ planlandı |
-| 24 | AI cevap asistanı | Planlandı |
+| 22 | Sesli muayene notu | Ekran gösterimi var; gerçek ses tanıma planlandı |
+| 23 | AI günlük brifing | Ekran gösterimi var; gerçek yapay zekâ planlandı |
+| 24 | AI cevap asistanı | Tek gelen kutusu ve cevap taslağı gösterimi var |
 | 25 | AI belge okuyucu | Planlandı |
 | 26 | AI sadeleştirme | Hekim onaylı sade muayene özeti var; otomatik yazım planlandı |
 | 27 | AI yoğunluk tahmini | Planlandı |
 | 28 | AI stok tahmini | Planlandı |
 | 29 | AI müşteri analizi | Planlandı |
-| 30 | AI yönetim asistanı | Planlandı |
+| 30 | AI yönetim asistanı | Ekran gösterimi var; gerçek yapay zekâ planlandı |
 
 ### Aşama 4 — Finans ve operasyon
 
@@ -113,7 +113,7 @@ Bu modüller yazmadan önce mevcut klinik yazılımlarıyla entegrasyon değerle
 
 | # | Fikir | Neden |
 |---|---|---|
-| 51 | WhatsApp hatırlatmasında "Geliyorum / Erteleyin" butonları | Onay ve erteleme tek dokunuşla; boşalan saat bekleme listesine açılır |
+| 51 | WhatsApp hatırlatmasında "Geliyorum / Erteleyin" butonları | Demoda gösterimi var; gerçek WhatsApp butonları V5'te |
 | 52 | Kapora için yerli ödeme altyapısı | Gelmeyen hastayı en çok azaltan yöntem kapora |
 | 53 | Laboratuvar sonuçlarının otomatik aktarımı | En yakın rakip Vetigen'de var |
 | 54 | Ana ekrana eklenebilen web uygulaması ve bildirim | Uygulama indirmeden bildirim alabilmek |
