@@ -1,20 +1,37 @@
-# SuVita V2 — Klinik takip merkezi
+# SuVita: veteriner kliniği dijital hizmet paketi
 
-Güncel interaktif demo: https://suvita-klinik.kenanardatanju.chatgpt.site
+Veteriner kliniklerine hizmet paketi olarak sunulacak sistemin tıklanabilir demosu. İlk müşteri adayı **SuVita Veteriner Kliniği** (Kumbaba Cd. No:14/1, Şile; kurucular Cihan Yıldırım ve Özlem Yıldırım).
+
+İki uygulama birbirine bağlı:
+
+| Dosya | Ne | Kimin için |
+|---|---|---|
+| `dist/sahip.html` | **Hayvan sahibi uygulaması ve tüm modüller.** NFC künye, dijital sağlık karnesi, kayıp modu, kapıdaki QR, klinik paneli, tanıtım araçları. 65 özellik, 17 ekran; her özelliğin "ne işe yarar, hangi yükü kaldırır" açıklaması var. | Satış görüşmesi, hayvan sahibi deneyimi |
+| `dist/index.html` | **Akıllı takip merkezi.** Takip, gecikme, devir, aile okudu onayı, geri arama, yeni randevu, katkı raporu ve CSV. | Klinik ekibinin günlük işi |
+
+Güncel interaktif demo (takip merkezi): https://suvita-klinik.kenanardatanju.chatgpt.site
+
+## Dokümanlar
+
+- [Özellik listesi](docs/OZELLIKLER.md): 78 ayrı özellik, uygulamanın kendi verisinden üretildi.
+- [Rakip ve pazar analizi](docs/RAKIP-ANALIZI.md): doğrulanan ve doğrulanamayan rakip bilgileri, mevzuat bulguları, kaynaklar.
+- [Yol haritası](docs/YOL-HARITASI.md): sürümler, GPT'nin 50 maddesinin durumu, ilk ay için öneri.
 
 ## Yerel kullanım
 
-Node.js 24+ ile bu dizinde `node --test tests/*.mjs` komutunu çalıştırın. Statik önizleme için `dist/index.html` dosyasını güncel bir tarayıcıyla açın veya `dist/` dizinini bir statik HTTP sunucusuyla sunun.
+`dist/sahip.html` ya da `dist/index.html` dosyasını tarayıcıda açın veya `dist/` dizinini bir statik sunucuyla sunun.
 
-## Kapsam
+Testler (Node.js 22+):
 
-Randevu talepleri, çakışma kontrolü, iptal, saat değişikliği, bekleme listesi, geri arama, yatan hasta ve muayene sonrası takip, aile okudu onayı, görev devri, takip süreleri, yeni randevu, katkı raporu ve CSV özeti.
+```
+node --test tests/*.mjs
+```
 
-Tüm veriler örnektir. Sayfa yenilenince sıfırlanır. Gerçek WhatsApp, AI, NFC, kimlik doğrulama, kullanıcı izolasyonu ve kalıcı bulut veritabanı henüz yoktur. Gerçek hasta/kişisel veri girmeyin. Özel yayımlanan demo adresi değişmeden kalır.
+- `tests/akislari-sina.mjs`: takip merkezinin 20 iş kuralı testi.
+- `tests/sahip-uygulamasi.mjs`: sahip uygulamasının 9 testi. Özellik sayısını, her özelliğin bir ekrana bağlı olduğunu, kararlaştırılan özelliklerin kaybolmadığını ve iki uygulamanın birbirine bağlı olduğunu kontrol eder.
 
-## Yapı
+## Sınırlar
 
-- `dist/` — tarayıcı arayüzü, CSS, JS, statik görseller ve hesaplayıcı.
-- `tests/` — 20 iş kuralı ve arayüz içerik testi.
+Tüm veriler örnektir ve sayfa yenilenince sıfırlanır. Gerçek WhatsApp, yapay zekâ, NFC kodlaması, kimlik doğrulama, ödeme ve kalıcı veritabanı henüz yoktur. Gerçek hasta ya da kişisel veri girmeyin.
 
-
+Bu sistem Bakanlığın PETVET, e-reçete ve İlaç Takip Sistemi'nin yerine geçmez, yanında çalışır. Reklam ve duyuru içerikleri veteriner hekimler odası kurallarına göre kontrol edilmelidir.

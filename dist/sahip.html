@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuVita hayvan sahibi uygulaması</title>
+<meta name="claude:search" content="Bir veteriner kliniği için hazırlanmış etkileşimli hizmet paketi demosu. Telefon ekranında evcil hayvan sağlık karnesi, kayıp modu, kapıdaki QR sayfası, klinik paneli ve tanıtım araçları gezilir; yanında her özelliğin ne işe yaradığı ve hangi yükü kaldırdığı anlatılır. Deniz turkuazı ve kum sarısı renklerinde, yuvarlak yazı tipli, animasyonlu bir ürün tanıtım sayfası.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:#0b5d63;--deep:#073b40;--foam:light-dark(#eef7f5,#081d1f);--paper:light-dark(#ffffff,#10292a);--ink:light-dark(#0f2a2c,#e4f1ef);--mute:light-dark(#56706f,#9ab5b3);--sand:#f2b544;--sandsoft:light-dark(#fff2d4,#3a2e14);--coral:#ff6b4a;--coralsoft:light-dark(#ffe5dc,#3f2017);--leaf:#1c9467;--leafsoft:light-dark(#dbf2e7,#11301f);--line:light-dark(#d9e8e5,#20403f);--disp:Fredoka,"Nunito Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--foam);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,.d{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--sand);outline-offset:2px;border-radius:10px}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<radialGradient id="fur" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#f6c873"/><stop offset=".7" stop-color="#e3a043"/><stop offset="1" stop-color="#c98530"/></radialGradient>
+<radialGradient id="bgw" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#fff6df"/><stop offset="1" stop-color="#f7d99a"/></radialGradient>
+<radialGradient id="catf" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e9ec"/></radialGradient>
+</defs>
+<symbol id="dog" viewBox="0 0 200 200">
+<rect width="200" height="200" fill="url(#bgw)"/>
+<path d="M0 168c40-14 70-10 100-4s70 8 100-6v42H0z" fill="#e9c27a" opacity=".55"/>
+<path d="M60 150c-6 20-4 40 0 50h80c4-10 6-30 0-50z" fill="#d99a3f"/>
+<path d="M78 158l22 12 22-12" stroke="#c9853a" stroke-width="3" fill="none"/>
+<rect x="70" y="150" width="60" height="9" rx="4.5" fill="#0b5d63"/>
+<circle cx="100" cy="166" r="9" fill="#f2b544" stroke="#fff" stroke-width="2"/>
+<path d="M44 66c-20 14-24 60-6 80 12 13 26 2 28-14l6-44c2-18-16-31-28-22z" fill="#c98530"/>
+<path d="M156 66c20 14 24 60 6 80-12 13-26 2-28-14l-6-44c-2-18 16-31 28-22z" fill="#c98530"/>
+<ellipse cx="100" cy="98" rx="52" ry="56" fill="url(#fur)"/>
+<path d="M66 60c10-14 58-14 68 0-10-4-20-6-34-6s-24 2-34 6z" fill="#f8d68f"/>
+<ellipse cx="100" cy="126" rx="30" ry="24" fill="#f8dca3"/>
+<path d="M84 84c-4-4-14-4-18 2M116 84c4-4 14-4 18 2" stroke="#a66a26" stroke-width="3" fill="none" stroke-linecap="round"/>
+<ellipse cx="78" cy="98" rx="8" ry="9" fill="#2b1a0c"/><ellipse cx="122" cy="98" rx="8" ry="9" fill="#2b1a0c"/>
+<circle cx="80.5" cy="95" r="3" fill="#fff"/><circle cx="124.5" cy="95" r="3" fill="#fff"/>
+<path d="M88 116c0-6 24-6 24 0 0 7-8 11-12 11s-12-4-12-11z" fill="#2b1a0c"/>
+<ellipse cx="96" cy="114" rx="4" ry="2" fill="#fff" opacity=".5"/>
+<path d="M100 127v7M86 136c7 7 21 7 28 0" stroke="#2b1a0c" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+<path d="M94 139c0 13 12 13 12 0z" fill="#f2778a"/>
+<circle cx="62" cy="118" r="8" fill="#f59b7e" opacity=".4"/><circle cx="138" cy="118" r="8" fill="#f59b7e" opacity=".4"/>
+</symbol>
+<symbol id="cat" viewBox="0 0 200 200">
+<rect width="200" height="200" fill="#dcefee"/>
+<path d="M54 50l16 40-34 4zM146 50l-16 40 34 4z" fill="#eef1f3"/>
+<path d="M58 60l10 26-20 2zM142 60l-10 26 20 2z" fill="#f4b5bd"/>
+<ellipse cx="100" cy="112" rx="58" ry="52" fill="url(#catf)"/>
+<path d="M70 70c8-8 22-10 30-10s22 2 30 10c-10-2-20 4-30 4s-20-6-30-4z" fill="#d79a54"/>
+<ellipse cx="78" cy="108" rx="9" ry="10" fill="#4aa3d9"/><ellipse cx="122" cy="108" rx="9" ry="10" fill="#e0a832"/>
+<ellipse cx="78" cy="108" rx="3" ry="7" fill="#132"/><ellipse cx="122" cy="108" rx="3" ry="7" fill="#132"/>
+<path d="M94 126l6 5 6-5z" fill="#f08a9a"/>
+<path d="M100 131v5M90 139c5 4 15 4 20 0" stroke="#5b6670" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<path d="M40 122h34M42 132l32-4M160 122h-34M158 132l-32-4" stroke="#b8c2c8" stroke-width="2" stroke-linecap="round"/>
+</symbol>
+<symbol id="logo" viewBox="0 0 48 48">
+<path d="M24 3C16 15 9 22 9 30a15 15 0 0 0 30 0c0-8-7-15-15-27z" fill="#f2b544"/>
+<g fill="#0b5d63"><ellipse cx="24" cy="34" rx="6" ry="5"/><circle cx="16.5" cy="26" r="2.8"/><circle cx="21.5" cy="21.5" r="2.8"/><circle cx="26.5" cy="21.5" r="2.8"/><circle cx="31.5" cy="26" r="2.8"/></g>
+</symbol>
+</svg>
+
+<style>
+#hero{background:var(--sea);color:#fff;position:relative;padding:20px 0 0}
+#hero .in{max-width:1240px;margin:auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:40px;height:40px}
+.brand b{font-family:var(--disp);font-size:22px;font-weight:600}
+.brand span{color:#bfe0dc;font-size:14px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;padding:36px 0 70px}
+#hero h1{font-size:clamp(36px,5.2vw,62px);font-weight:600;letter-spacing:-.5px}
+#hero p.lead{font-size:19px;color:#d4ebe8;max-width:52ch;margin:18px 0 26px}
+.facts{display:flex;flex-wrap:wrap;gap:22px}
+.facts div{font-size:15px;color:#cfe7e3}.facts b{display:block;font-family:var(--disp);font-size:30px;color:var(--sand);font-weight:600}
+.scene{position:relative;height:380px}
+.collar{position:absolute;left:4%;bottom:30px;width:230px;height:230px;border-radius:50%;overflow:hidden;border:6px solid #ffffff30}
+.collar svg{width:100%;height:100%}
+.mini{position:absolute;right:6%;top:10px;width:170px;height:330px;border-radius:30px;background:#0f2a2c;border:7px solid #0f2a2c;box-shadow:0 30px 60px #0006;animation:tap 4.8s ease-in-out infinite;overflow:hidden}
+.mini .sc{position:absolute;inset:0;background:#fff;opacity:0;animation:lit 4.8s ease-in-out infinite;color:#0f2a2c;padding:14px 10px;font-size:11px}
+.mini .sc svg{width:100%;height:90px;border-radius:14px}
+.mini .sc b{font-family:var(--disp);font-size:20px;display:block;margin-top:6px}
+.mini .pill{background:#f2b544;border-radius:10px;padding:6px 8px;margin-top:6px;font-weight:800}
+.mini .ln{height:8px;border-radius:4px;background:#dcecea;margin-top:8px}
+.wave{position:absolute;left:4%;bottom:30px;width:230px;height:230px;border-radius:50%;border:3px solid var(--sand);opacity:0;animation:ping 4.8s ease-out infinite}
+.wave.b{animation-delay:.25s}
+@keyframes tap{0%,12%{transform:translate(0,0) rotate(8deg)}32%,58%{transform:translate(-120px,70px) rotate(-6deg)}78%,100%{transform:translate(0,0) rotate(8deg)}}
+@keyframes lit{0%,36%{opacity:0}44%,92%{opacity:1}100%{opacity:0}}
+@keyframes ping{0%,30%{opacity:0;transform:scale(.9)}36%{opacity:.9}60%,100%{opacity:0;transform:scale(1.35)}}
+.edge{display:block;width:100%;height:46px;color:var(--foam)}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr);padding-bottom:30px}.scene{height:320px}.mini{right:4%}}
+</style>
+<header id="hero">
+<div class="in">
+<div class="brand"><svg><use href="#logo"/></svg><div><b>SuVita Veteriner Kliniği</b><br><span>Dijital klinik hizmet paketi · Şile</span></div></div>
+<div class="hgrid">
+<div>
+<h1>Hayvanınızın bütün sağlığı, bir dokunuşla telefonda.</h1>
+<p class="lead">Müşterileriniz WhatsApp'ta mesaj aramaz. Aşı tarihi, iyileşme süreci, mama ve egzersiz programı, raporlar ve randevu tek sayfada, SuVita'nın adıyla durur. Aşağıdaki telefonda her ekrana dokunabilirsiniz.</p>
+<div class="facts"><div><b id="fc">65</b>özellik</div><div><b>5</b>farklı kullanıcı ekranı</div><div><b>0</b>uygulama indirme</div></div>
+</div>
+<div class="scene" aria-hidden="true">
+<div class="collar"><svg><use href="#dog"/></svg></div>
+<div class="wave"></div><div class="wave b"></div>
+<div class="mini"><div class="sc"><svg><use href="#dog"/></svg><b>Cips</b>Golden Retriever<div class="pill">Kuduz aşısına 12 gün</div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:85%"></div></div></div>
+</div>
+</div>
+</div>
+<svg class="edge" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46V22c120-18 240-26 360-14s240 30 360 26 240-28 360-30 240 12 360 18V46z" fill="currentColor"/></svg>
+</header>
+
+<style>
+#modes{max-width:1240px;margin:0 auto;padding:8px 20px 0;display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;z-index:40;background:var(--foam);padding-bottom:10px}
+#modes button{flex:none;padding:10px 18px;border-radius:99px;background:var(--paper);border:2px solid var(--line);font-weight:800;font-size:15px}
+#modes button.on{background:var(--sea);border-color:var(--sea);color:#fff}
+#modes a.mlink{flex:none;padding:10px 18px;border-radius:99px;background:var(--sandsoft);border:2px solid transparent;font-weight:800;font-size:15px;color:inherit;text-decoration:none;display:flex;align-items:center}
+#stage{max-width:1240px;margin:14px auto 0;padding:0 20px;display:grid;grid-template-columns:400px minmax(0,1fr);gap:40px;align-items:start}
+#phone{--brand:var(--sea);position:relative;width:100%;max-width:400px;height:820px;border-radius:46px;background:#0f2a2c;padding:12px;box-shadow:0 40px 80px #0b5d6333}
+#screenwrap{position:relative;height:100%;border-radius:36px;overflow:hidden;background:var(--foam);display:flex;flex-direction:column}
+#sbar{display:flex;justify-content:space-between;align-items:center;padding:10px 22px 4px;font-size:13px;font-weight:800;background:var(--brand);color:#fff}
+#sbar i{width:90px;height:22px;background:#0f2a2c;border-radius:12px;display:block}
+#scr{flex:1;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth}
+#nav{display:flex;background:var(--paper);border-top:1px solid var(--line);padding:6px 4px 10px}
+#nav:empty{display:none}
+#nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:800;color:var(--mute);padding:4px 0}
+#nav button svg{width:22px;height:22px}
+#nav button.on{color:var(--brand)}
+#explain{position:sticky;top:72px}
+#explain h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:12px}
+#explain .lead{font-size:18px;max-width:58ch;margin:0 0 20px}
+.fl{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.fl li{background:var(--paper);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.fl .k{grid-row:span 3;width:40px;height:40px;border-radius:12px;background:var(--sandsoft);display:grid;place-items:center;color:var(--sea)}
+:root[data-theme=dark] .fl .k{color:var(--sand)}
+.fl .k svg{width:22px;height:22px}
+.fl b{font-family:var(--disp);font-weight:600;font-size:18px}
+.fl .w{font-size:15px}
+.fl .y{font-size:14px;color:var(--mute)}.fl .y em{font-style:normal;font-weight:800;color:var(--coral)}
+.nextbar{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.nb{padding:10px 18px;border-radius:14px;font-weight:800;background:var(--sea);color:#fff}
+.nb.g{background:var(--paper);color:var(--ink);border:2px solid var(--line)}
+@media(max-width:900px){#stage{grid-template-columns:minmax(0,1fr);padding:0 12px}#phone{margin:auto;height:760px}#explain{position:static}}
+@media(max-width:440px){#phone{padding:0;border-radius:0;height:86vh;min-height:640px;box-shadow:none;background:none}#screenwrap{border-radius:0}#sbar i{display:none}}
+</style>
+<nav id="modes" aria-label="Ekranlar"></nav>
+<main id="stage">
+<div id="phone"><div id="screenwrap">
+<div id="sbar"><span id="clock"></span><i></i><span>SuVita</span></div>
+<div id="scr"></div>
+<nav id="nav"></nav>
+<style>
+#sheet{position:absolute;inset:0;background:#0a1e2099;display:none;align-items:flex-end;z-index:30}
+#sheet.on{display:flex}
+#sheet .bd{background:var(--paper);width:100%;border-radius:26px 26px 0 0;padding:20px 18px 22px;max-height:88%;overflow:auto;animation:up .3s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+#toast{position:absolute;left:16px;right:16px;bottom:86px;background:#0f2a2c;color:#fff;border-radius:16px;padding:12px 16px;font-weight:700;font-size:14px;z-index:40;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+#toast.on{opacity:1;transform:none}
+</style>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Ayrıntı"><div class="bd" id="sheetBody"></div></div>
+<div id="toast" role="status"></div>
+<input type="file" id="photoIn" accept="image/*" hidden>
+</div></div>
+<aside id="explain" aria-live="polite"></aside>
+</main>
+
+<style>
+/* phone ui */
+.pg{padding:0 0 18px}
+.top{background:var(--brand);color:#fff;padding:14px 18px 34px}
+.top h3{font-size:30px}
+.top p{margin:2px 0 0;color:#d7ece9;font-size:14px}
+.pets{display:flex;gap:6px;margin:0 0 12px}
+.pets button{min-height:34px;padding:4px 12px;border-radius:99px;background:#ffffff22;color:#fff;font-weight:800;font-size:13px}
+.pets button.on{background:#fff;color:var(--brand)}
+.who{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.av{width:96px;height:96px;border-radius:28px;overflow:hidden;border:4px solid var(--sand);position:relative;padding:0;min-height:0;background:#fff}
+.av svg,.av img{width:100%;height:100%;display:block;object-fit:cover}
+.av small{position:absolute;bottom:0;left:0;right:0;background:#0f2a2ccc;color:#fff;font-size:10px;font-weight:800;padding:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.c{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800}
+.c.o{background:var(--leafsoft);color:var(--leaf)}.c.w{background:var(--sandsoft);color:light-dark(#8a5b00,#f3c766)}.c.r{background:var(--coralsoft);color:var(--coral)}.c.t{background:#ffffff26;color:#fff}
+.bx{background:var(--paper);border-radius:22px;padding:16px;margin:12px 14px 0}
+.bx.lift{margin-top:-22px;position:relative;box-shadow:0 10px 30px #0b5d6322}
+.bx h4{font-size:19px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bx h4 small{font-family:"Nunito Sans",system-ui,sans-serif;font-size:13px;color:var(--mute);font-weight:700}
+.sec{font-family:var(--disp);font-size:21px;margin:22px 18px 4px;font-weight:600}
+.ringrow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.ring{position:relative;width:96px;height:96px}
+.ring svg{width:96px;height:96px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--sand);stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:var(--o);animation:ring 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ring{from{stroke-dashoffset:264}}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:11px;font-weight:800;color:var(--mute);line-height:1.1}
+.ring span b{font-family:var(--disp);font-size:30px;color:var(--ink);display:block;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:14px;background:var(--brand);color:#fff;font-weight:800}
+.btn svg{width:18px;height:18px;flex:none}.list>div>svg{width:22px;height:22px;flex:none;color:var(--brand)}:root[data-theme=dark] .list>div>svg{color:var(--sand)}
+.btn.s{background:var(--sand);color:#0f2a2c}.btn.l{background:var(--foam);color:var(--ink);border:2px solid var(--line)}.btn.w{width:100%}.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.list>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list>div:last-child{border:0}
+.list small{display:block;color:var(--mute);font-size:13px}
+.chk{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk:last-child{border:0}
+.chk input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.chk.d span{text-decoration:line-through;color:var(--mute)}
+.chk time{font-weight:800;font-size:13px;color:var(--brand);width:44px;flex:none}
+:root[data-theme=dark] .chk time{color:var(--sand)}
+.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qa button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:800;line-height:1.15;padding:8px 2px;border-radius:16px;background:var(--foam)}
+.qa button svg{width:24px;height:24px;color:var(--brand)}
+:root[data-theme=dark] .qa button svg{color:var(--sand)}
+.ban{margin:12px 14px 0;border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.ban svg{width:30px;height:30px;flex:none}
+.ban.k{background:var(--leafsoft)}.ban.k svg{color:var(--leaf)}
+.ban.b{background:var(--coralsoft);cursor:pointer;text-align:left;width:calc(100% - 28px)}.ban.b svg{color:var(--coral)}
+.ban p{margin:0;font-size:14px}.ban b{display:block}
+.track{height:12px;background:var(--foam);border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--sand),#f7cf7a);border-radius:99px;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{width:0}}
+.tl{list-style:none;padding:0;margin:12px 0 0}
+.tl li{position:relative;padding:0 0 14px 28px;font-size:14px}
+.tl li::before{content:"";position:absolute;left:3px;top:4px;width:14px;height:14px;border-radius:50%;border:3px solid var(--brand);background:var(--paper)}
+.tl li.d::before{background:var(--brand)}
+.tl li.n::before{border-color:var(--sand);background:var(--sand);box-shadow:0 0 0 6px var(--sandsoft);animation:pl 1.6s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 10px transparent}}
+.tl li::after{content:"";position:absolute;left:9px;top:20px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl b{display:block;font-size:15px}
+.note{background:var(--foam);border-radius:16px;padding:12px 14px;font-size:14px;margin-top:10px;border-left:4px solid var(--sand)}
+.og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.og div{background:var(--foam);border-radius:16px;padding:12px}
+.og b{font-family:var(--disp);font-weight:600;display:block;font-size:17px;margin-bottom:4px}
+.og small{display:block;color:var(--mute);font-size:12.5px;margin-top:6px;line-height:1.35}
+.bars{display:flex;gap:8px;align-items:flex-end;height:140px;margin-top:8px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;font-weight:700;color:var(--mute)}
+.bars i{width:100%;border-radius:10px 10px 4px 4px;background:var(--brand);height:var(--h);animation:rise 1s cubic-bezier(.2,.8,.2,1) both;margin:4px 0}
+.bars.s i{background:var(--sand)}
+.bars b{color:var(--ink);font-size:12px}
+@keyframes rise{from{height:0}}
+.cards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 14px 4px}
+.cards article{flex:0 0 78%;scroll-snap-align:start;background:var(--paper);border-radius:22px;padding:16px;position:relative;overflow:hidden}
+.cards article::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:var(--sandsoft)}
+.cards h5{font-family:var(--disp);font-weight:600;font-size:18px;margin:0 0 6px;position:relative;z-index:1}
+.cards p{margin:0;font-size:14px;position:relative;z-index:1}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px;text-align:center}
+.kv div{background:var(--sandsoft);border-radius:16px;padding:10px 4px;font-size:12.5px;font-weight:700}
+.kv b{display:block;font-family:var(--disp);font-size:22px;font-weight:600}
+.disc{font-size:12px;color:var(--mute);padding:10px 18px 0;margin:0}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tg:last-child{border:0}
+.sw{width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;flex:none;min-height:30px;transition:.2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px #0003}
+.sw[aria-pressed=true]{background:var(--leaf)}.sw[aria-pressed=true]::after{left:23px}
+.fld{width:100%;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--foam)}
+textarea.fld{min-height:84px;resize:vertical}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.chips button{flex:none;padding:6px 12px;border-radius:12px;border:2px solid var(--line);background:var(--foam);font-weight:700;font-size:14px;min-height:40px}
+.tg .chips{flex:none;overflow:visible}
+.chips button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.wa{background:light-dark(#e6f4e0,#142c1a);border-radius:18px;padding:12px;margin-top:10px}
+.wa .m{background:light-dark(#fff,#1e3b26);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:14px;margin-top:6px;max-width:92%;animation:pop .3s ease both}
+.wa .m.me{margin-left:auto;background:light-dark(#d4f5c6,#2b5234);border-radius:14px 14px 4px 14px}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mute);margin-right:3px;animation:dot 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 14px 0}
+.tiles div{background:var(--paper);border-radius:20px;padding:14px}
+.tiles b{display:block;font-family:var(--disp);font-weight:600;font-size:32px;color:var(--brand)}
+:root[data-theme=dark] .tiles b{color:var(--sand)}
+.tiles span{font-size:13px;font-weight:700;color:var(--mute)}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th,table.t td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}
+table.t td:not(:first-child),table.t th:not(:first-child){text-align:center}
+.yes{color:var(--leaf);font-weight:800}.no{color:var(--mute)}
+.qr{width:120px;height:120px;position:relative;border-radius:14px;background:#fff;padding:8px;flex:none}
+.qr .scan{position:absolute;left:6px;right:6px;height:3px;background:var(--coral);box-shadow:0 0 12px var(--coral);animation:scan 2.2s ease-in-out infinite}
+@keyframes scan{0%,100%{top:8px}50%{top:110px}}
+.mock{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.gs{padding:12px;font-size:13.5px}
+.gs .bar{border:1px solid var(--line);border-radius:99px;padding:8px 14px;display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.gs .ad{font-size:12px;font-weight:800}
+.gs a{color:light-dark(#1a49b8,#8ab4f8);font-size:16px;text-decoration:none;font-weight:700}
+.ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.ig button{aspect-ratio:1;border-radius:0;padding:8px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;color:#fff;font-family:var(--disp);font-size:13px;line-height:1.1;min-height:0}
+.poster{border-radius:16px;padding:16px;color:#fff;background:var(--brand);position:relative;overflow:hidden}
+.poster::after{content:"";position:absolute;right:-40px;bottom:-40px;width:140px;height:140px;border-radius:50%;background:#f2b54455}
+.confetti{position:absolute;top:-10px;width:9px;height:14px;border-radius:2px;z-index:50;animation:fall 1.8s ease-in forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(860px) rotate(720deg)}}
+canvas#sig{width:100%;height:150px;background:var(--foam);border:2px dashed var(--line);border-radius:14px;touch-action:none;display:block}
+details.faq{border-bottom:1px solid var(--line);padding:10px 0}
+details.faq summary{font-weight:800;cursor:pointer;min-height:30px}
+details.faq p{margin:8px 0 0;font-size:14px}
+.status{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:24px;font-weight:600}
+.lamp{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 0 currentColor;animation:lamp 1.8s infinite}
+@keyframes lamp{70%{box-shadow:0 0 0 10px transparent}}
+.lostbar{background:var(--coral);color:#fff;text-align:center;font-weight:800;padding:10px;animation:fl 1.6s infinite}
+@keyframes fl{50%{background:#e2502f}}
+.passport{background:linear-gradient(135deg,#0b5d63,#073b40);color:#fff;border-radius:18px;padding:16px;display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px;animation:pop .4s ease both}
+.passport svg{width:80px;height:80px;border-radius:14px}
+.passport small{display:block;color:#bfe0dc;font-size:11px}
+.passport b{font-size:14px}
+.prog{height:10px;border-radius:99px;background:var(--foam);overflow:hidden;margin:10px 0}
+.prog i{display:block;height:100%;width:0;background:var(--leaf);transition:width .2s}
+.sw-row{display:flex;gap:10px;flex-wrap:wrap}
+.sw-row button{width:44px;height:44px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 2px var(--line)}
+.sw-row button.on{box-shadow:0 0 0 3px var(--ink)}
+.calc label{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0;font-size:14px;font-weight:700}
+.calc input{width:110px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--foam);text-align:right}
+.big{font-family:var(--disp);font-size:34px;font-weight:600;color:var(--leaf)}
+</style>
+</main>
+
+<style>
+#all{max-width:1240px;margin:80px auto 0;padding:0 20px}
+#all>h2,#pk>h2{font-size:clamp(30px,4vw,46px);max-width:22ch}
+#all>p,#pk>p{font-size:18px;max-width:62ch;color:var(--mute);margin:12px 0 26px}
+.grp{margin-top:34px}
+.grp h3{font-size:24px;display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.grp h3 span{font-family:"Nunito Sans",system-ui,sans-serif;font-size:14px;font-weight:800;background:var(--sandsoft);padding:3px 10px;border-radius:99px;color:light-dark(#8a5b00,#f3c766)}
+.rows{background:var(--paper);border-radius:26px;overflow:hidden}
+.rows>div{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1.3fr) auto;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.rows>div:last-child{border:0}
+.rows .k{width:44px;height:44px;border-radius:14px;background:var(--foam);display:grid;place-items:center;color:var(--sea)}
+:root[data-theme=dark] .rows .k{color:var(--sand)}
+.rows .k svg{width:22px;height:22px}
+.rows b{font-family:var(--disp);font-weight:600;font-size:17px}
+.rows .w{font-size:15px}.rows .y{font-size:14.5px;color:var(--mute)}.rows .y em{font-style:normal;font-weight:800;color:var(--coral)}
+.rows button{padding:8px 14px;border-radius:12px;background:var(--foam);font-weight:800;font-size:14px;border:2px solid var(--line)}
+.rows .hd{background:var(--foam);font-size:13px;font-weight:800;color:var(--mute);padding:10px 18px}
+@media(max-width:860px){.rows>div{grid-template-columns:44px minmax(0,1fr) auto;row-gap:4px}.rows .w,.rows .y{grid-column:2/4}.rows .hd{display:none}.rows b{grid-column:2}.rows button{grid-column:3;grid-row:1}}
+</style>
+<section id="all">
+<h2>SuVita'ya kurulacak her şey, tek listede</h2>
+<p>Her satırda özelliğin ne yaptığı ve kliniği hangi yükten kurtardığı yazıyor. "Göster" ile telefonda ilgili ekran açılır.</p>
+<div id="groups"></div>
+</section>
+
+<style>
+#pk{max-width:1240px;margin:90px auto 0;padding:0 20px}
+.pks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.pk{background:var(--paper);border-radius:28px;padding:24px;display:flex;flex-direction:column}
+.pk.hi{background:var(--sea);color:#fff}
+.pk h3{font-size:26px}
+.pk .pr{font-family:var(--disp);font-size:clamp(30px,3.4vw,40px);font-weight:600;margin:10px 0 2px}
+.pk.hi .pr{color:var(--sand)}
+.pk .sub{font-size:14px;opacity:.8;margin-bottom:14px}
+.pk ul{padding-left:20px;margin:0 0 6px;flex:1}.pk li{margin:5px 0;font-size:15px}
+.pk .inc{font-size:14px;font-weight:800;margin:6px 0}
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.extras div{background:var(--paper);border-radius:22px;padding:18px}
+.extras b{font-family:var(--disp);font-weight:600;font-size:19px;display:block}
+.small{font-size:14px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.pks,.extras{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="pk">
+<h2>Üç paket, tek seferlik ödeme</h2>
+<p>Kurulum bir kez ödenir. Sunucu, alan adı ve WhatsApp mesaj ücretleri doğrudan kliniğin hesabına bağlanır, aracı ücret yoktur. Her pakette ilk ay ücretsiz destek ve personel eğitimi vardır.</p>
+<div class="pks" id="pks"></div>
+<div class="extras">
+<div><b>NFC kart ve künye</b>Tanesi 150–250 TL. Klinik müşterisine hediye edebilir ya da satabilir. Üzerinde SuVita logosu ve hayvanın adı olur.</div>
+<div><b>Sonraki değişiklikler</b>Yeni özellik ya da değişiklik iş başına ayrıca fiyatlanır. Aylık bağlılık yoktur.</div>
+<div><b>Referans indirimi</b>SuVita'nın örnek proje olarak gösterilmesine izin verilirse kurulumda ek indirim uygulanır.</div>
+</div>
+<p class="small">Fiyatlar tahminidir, piyasa araştırmasıyla netleştirilecektir. Google reklam bütçesi pakete dahil değildir, doğrudan kliniğin hesabından harcanır.</p>
+</section>
+
+<style>
+#notes{max-width:1240px;margin:70px auto 0;padding:0 20px 80px}
+#notes details{background:var(--paper);border-radius:22px;padding:18px 22px}
+#notes summary{font-family:var(--disp);font-size:22px;font-weight:600;cursor:pointer}
+.ng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:16px}
+.ng h4{font-size:18px;margin-bottom:6px}.ng ul{margin:0;padding-left:20px}.ng li{margin:4px 0;font-size:15px}
+@media(max-width:800px){.ng{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--deep);color:#cfe7e3;padding:28px 20px;text-align:center;font-size:14px}
+</style>
+<section id="notes">
+<details>
+<summary>Görüşme notları (sunumu yapan kişi için)</summary>
+<div class="ng">
+<div><h4>Kliniğe sorulacaklar</h4><ul>
+<li>Şu an hangi yazılımı ya da defteri kullanıyorsunuz?</li><li>Aşı tarihlerini nasıl takip ediyorsunuz, müşteriyi nasıl hatırlatıyorsunuz?</li><li>Günde kaç telefon geliyor, en çok ne soruluyor?</li><li>Kaç kayıtlı hastanız var?</li><li>Randevuya gelmeyen müşteri oluyor mu?</li><li>Yazın müşteri sayısı artıyor mu?</li><li>Çalışma saatleriniz ve telefon numaranız güncel mi?</li></ul></div>
+<div><h4>İtirazlara kısa cevaplar</h4><ul>
+<li><b>Pahalı:</b> Ayda 20 unutulan aşının geri gelmesi sistemi kısa sürede öder (kazanç hesabını göster).</li><li><b>Vaktimiz yok:</b> Kurulumu, veri aktarımını ve eğitimi ben yapıyorum, size kalan iş sadece kullanmak.</li><li><b>Zaten yazılımımız var:</b> Bu sistem müşteriye dönük yüz; mevcut yazılımın yanında çalışır.</li><li><b>Veriler güvende mi:</b> Günlük yedek, açık rıza, veriler kliniğin, istenince teslim edilir.</li></ul></div>
+<div><h4>Göstereceklerin</h4><ul>
+<li>Canlı demo: telefonda Cips'in sayfası, yanında gerçek bir NFC kart. İşletmeci kendisi dokundursun.</li><li>Panelde not yaz, Cips'in sayfasına düştüğünü göster.</li><li>Bungalov referansı: 600 TL reklamla 2–3 günde 60 bin TL satış. "Aynı sonucu garanti ederim" değil, "aynı yöntemi küçük bütçeyle test ederiz" de.</li><li>Aşamalı kurulum: önce Google profili, kapı QR'ı ve site; sonra sağlık karnesi.</li></ul></div>
+<div><h4>Pazar araştırmasından çıkanlar</h4><ul>
+<li>Türkiye'de sahipli kedi ve köpeklere mikroçip ve PETVET kaydı zorunlu; son tarih yıl sonu olarak duyuruldu, güncel durumu teyit et. Bu, kliniğe hemen gelir getiren bir kampanya fırsatı.</li>
+<li>En yakın yerli rakip Vetigen: yapay zekâlı klinik paneli ve PetConnect adlı sahip uygulaması var, başlangıç paketi ücretsiz. Kolayvet, BulutVet ve E-vet Pro'nun da sahip uygulamaları var. Farkımız: uygulama indirmeden NFC künye, kliniğin kendi markası, akıllı takip ve kurulumu bizim yapmamız.</li>
+<li>Hatırlatmalar işe yarıyor: ABD'de bir klinikte gelmeyen hasta oranı %13'ten %8'e indi; kapora isteyen bir klinik bunu %90 azalttığını söylüyor. Sektör ortalaması %11 civarı.</li>
+<li>WhatsApp Business API mesaj başına ücretli; Türkiye fiyatları düşük. Kişisel WhatsApp'tan toplu mesaj kurallara aykırı.</li>
+<li>Veteriner e-reçete 2018'den beri zorunlu; sistemimiz e-reçete yazmaz, sadece numarasını gösterir.</li>
+<li>Evcil hayvan sigortası büyüyor (Allianz, Türkiye Sigorta, Aksigorta, Zurich); hepsi mikroçip ve aşı şartı arıyor. Belge paketi sahibe gerçek fayda.</li>
+<li>Veteriner hekimlerin reklam ve duyuruları meslek kurallarıyla sınırlı ve fiyatlar oda asgari tarifesinin altına inemez. Google reklamı ve Instagram planını odanın kurallarına göre kontrol et.</li></ul></div>
+<div><h4>Dikkat edilecekler</h4><ul>
+<li>Mikroçip ve evcil hayvan kaydı Bakanlığın resmi sisteminde tutulur; bu sistem onun yerine geçmez, yanında çalışır.</li><li>Cinse özel bilgi kartları ve beslenme önerileri hekim onayıyla yayınlanır.</li><li>WhatsApp otomatik mesajları için Meta onaylı şablon ve kliniğin WhatsApp Business hesabı gerekir.</li><li>KVKK aydınlatma metni ve açık rıza kayıtta alınır.</li><li>Başlamadan önce günlük telefon sayısını ve aylık aşı sayısını not et; üç ay sonra farkı göster.</li><li>Fatura konusu sorulabilir; şahıs şirketi seçeneğini düşün.</li><li>Rakip: Şile Hayvan Hastanesi kendini 7/24 açık olarak tanıtıyor ve yeni bir sitesi var.</li></ul></div>
+</div>
+</details>
+</section>
+<footer>SuVita Veteriner Kliniği · Kumbaba Cd. No:14/1, Şile · Kurucular Cihan Yıldırım ve Özlem Yıldırım<br>Bu sayfa bir demodur. Hayvan, müşteri ve sağlık bilgileri örnektir; klinik bilgileri herkese açık kaynaklardan alınmıştır ve teyit edilecektir.</footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const DAY=864e5,NOW=new Date(),T0=new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate());
+const add=n=>new Date(T0.getTime()+n*DAY);
+const fmt=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
+const fd=n=>fmt(add(n));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PHONE='0535 625 70 20';
+
+const P={cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',phone:'<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',video:'<rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',bed:'<path d="M3 18V7M3 14h18v4M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/>',cut:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5L20 20M8.5 15.5L20 4"/>',form:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',gift:'<rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-3 0-5-1-5-3s3-2 5 3c2-5 5-5 5-3s-2 3-5 3"/>',bag:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>',doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',plane:'<path d="M10 14l-7-3 1-2 9 1 5-6c1-1 3 0 2 2l-5 6 1 9-2 1-3-7-3 3v3l-2 1-1-4-4-1 1-2h3z"/>',pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',lock:'<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',map:'<path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',pill:'<rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9 8l6 8"/>',leaf:'<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15z"/><path d="M5 19l8-8"/>',bowl:'<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c0-2 1-3 2-4M13 7c0-2 1-3 2-4"/>',run:'<circle cx="14" cy="4" r="2"/><path d="M6 21l4-6 3 2v4M9 11l3-4 4 3 3-1M10 15l-3-1"/>',weight:'<path d="M6 7h12l2 13H4z"/><circle cx="12" cy="5" r="2"/>',tooth:'<path d="M7 3c-3 0-4 3-3 6s1 8 3 11c1 1 2 0 2-1l1-5h4l1 5c0 1 1 2 2 1 2-3 2-8 3-11s0-6-3-6c-2 0-3 1-5 1S9 3 7 3z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><circle cx="17" cy="8" r="2.5"/><path d="M16 14a5 5 0 0 1 6 6"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/>',alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',upload:'<path d="M12 16V4M6 10l6-6 6 6M4 20h16"/>',db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',brush:'<path d="M14 4l6 6-8 8-6-6z"/><path d="M6 12l-3 6 3 3 6-3"/>',print:'<path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/>',ad:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15l2.5-6 2.5 6M8 13h3M15 9v6h1.5a2.5 2.5 0 0 0 0-5H15"/>',insta:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>',web:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.5M10 6.5h.5"/>',paw:'<ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="6" cy="11" r="2"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="7" r="2"/><circle cx="18" cy="11" r="2"/>',hand:'<path d="M7 11V5a1.5 1.5 0 0 1 3 0v5M10 10V4a1.5 1.5 0 0 1 3 0v6M13 10V5a1.5 1.5 0 0 1 3 0v6M16 11V8a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7c-3 0-5-2-7-5l-2-3a1.5 1.5 0 0 1 2.5-1.6L7 14"/>',nfc:'<path d="M6 8a8 8 0 0 1 0 8M10 6a12 12 0 0 1 0 12M14 4a16 16 0 0 1 0 16"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||P.paw}</svg>`;
+
+const FEAT=[
+['sahip','nfc','nfc',"NFC künye ve kart","Telefon karta dokununca hayvanın sayfası açılır, uygulama indirmek gerekmez.","Kaybolan aşı karnesi ve 'hangi aşıları olmuştu' telefonları.",'sahip/ana'],
+['sahip','karne','heart',"Dijital sağlık karnesi","Aşı geçmişi, geçirilen hastalıklar ve kontrol sonuçları tek sayfada.","Müşterinin bilgi için kliniği arayıp sorması.",'sahip/saglik'],
+['sahip','asi','bell',"Aşı geri sayımı ve hatırlatma","Tarih yaklaşınca WhatsApp ya da SMS gider, sayfada kaç gün kaldığı görünür.","Defterden takip, tek tek arama ve unutulan aşıdan kaçan gelir.",'sahip/ana'],
+['sahip','bugun','cal',"Bugün listesi","Günlük mama, ilaç ve yürüyüş görevleri işaretlenir.","'Bugün ne verecektim' diye gelen sorular.",'sahip/ana'],
+['sahip','ilac','pill',"İlaç ve reçete hatırlatması","Kür boyunca doz saatleri hatırlatılır, sahip 'verdim' der.","Atlanan doz yüzünden uzayan tedaviler.",'sahip/ana'],
+['sahip','yatan','bed',"Yatan hasta takibi","Klinikte kalan hayvanın durumu canlı olarak sahibine düşer.","Gece gündüz 'nasıl oldu' telefonları.",'sahip/ana@pamuk'],
+['sahip','iyiles','run',"İyileşme takibi","Kırık ya da ameliyat sonrası süreç zaman çizelgesiyle görünür.","'Ne zaman koşabilir' gibi kontrol soruları.",'sahip/saglik'],
+['sahip','postop','hand',"Ameliyat sonrası takip","1., 3. ve 7. günde sorular gider, sahip yara fotoğrafı yükler.","Hemşirenin tek tek arama yükü, geç fark edilen sorunlar.",'sahip/saglik'],
+['sahip','organ','shield',"Sağlık durumu ve raporlar","Organ durumu ve kontrol sonuçları sade bir dille özetlenir.","Rapor yorumlatmak için gelen sorular.",'sahip/saglik'],
+['sahip','cins','paw',"Cinse özel bilgi kartları","Irkın sık görülen sorunları ve önlemleri, hekim onaylı.","Aynı önerileri her muayenede yeniden anlatmak.",'sahip/saglik'],
+['sahip','kilo','weight',"Kilo ve gelişim grafiği","Her kontrolde girilen kilo grafikte görünür.","Kilo takibinin kâğıtta kaybolması.",'sahip/saglik'],
+['sahip','parazit','tooth',"Parazit, diş ve kısırlaştırma takvimi","Kene, pire, iç parazit, diş temizliği ve kısırlaştırma zamanları hatırlatılır.","Gelir getiren rutin işlerin unutulması.",'sahip/saglik'],
+['sahip','beslen','bowl',"Beslenme programı","Mama markası, porsiyon, öğün ve takviye bilgisi.","'Ne kadar mama veriyordum' soruları.",'sahip/bakim'],
+['sahip','egzer','run',"Egzersiz programı","İyileşme dönemine göre haftalık yürüyüş planı.","Yanlış egzersizle geri dönen sakatlıklar.",'sahip/bakim'],
+['sahip','mama','bag',"Mama ve ürün siparişi","Mama bitmeden haber verir, klinikten ayırtılır.","Müşterinin mamayı başka yerden alması, kaçan satış.",'sahip/bakim'],
+['sahip','ozel','gift',"Doğum günü ve mevsim mesajları","Doğum günü kutlaması, kene ve sıcak çarpması uyarıları.","Müşteriyle bağın sadece hastalıkta kurulması.",'sahip/ana'],
+['sahip','randevu','cal',"Online randevu ve kapora","7/24 randevu, isteğe bağlı kapora ile.","Telefon trafiği, gelmeyen hastalar, boş kalan saatler.",'sahip/ana'],
+['sahip','hizmet','video',"Video danışma, evde ziyaret, pansiyon, kuaför","Ek hizmetler aynı yerden istenir.","Ayrı ayrı telefon ve not tutma.",'sahip/ana'],
+['sahip','onform','form',"Ön görüşme formu","Randevu alırken şikâyet ve fotoğraf önceden gelir.","Muayenede bilgi toplamakla geçen süre.",'sahip/ana'],
+['sahip','belge','doc',"Belge arşivi","Kan tahlili, röntgen ve raporlar PDF olarak saklanır.","Kâğıt dosya, kaybolan sonuçlar, fotokopi.",'sahip/belge'],
+['sahip','seyahat','plane',"Seyahat ve pasaport belgesi","Aşı ve mikroçip bilgisi tek tuşla belgeye dönüşür.","Tatil ve pansiyon öncesi acele belge talepleri.",'sahip/belge'],
+['sahip','onam','pen',"Dijital onam ve imza","Ameliyat ve kayıt onayı telefondan imzalanır.","Kâğıt formlar ve arşivleme.",'sahip/belge'],
+['sahip','aile','users',"Aile hesabı","Birden fazla hayvan ve aile üyesi aynı hesaptan görür.","Aynı ailenin kayıtlarının dağınık olması.",'sahip/profil'],
+['sahip','sadakat','star',"Sadakat ve yıllık paket","Aşı sayacı, indirim ve yıllık kontrol paketi.","Müşterinin başka kliniğe kayması.",'sahip/profil'],
+['sahip','dil','globe',"Türkçe ve İngilizce","Yabancı müşteriler için dil seçeneği.","Dil yüzünden kaçan yabancı müşteri.",'sahip/profil'],
+['sahip','kayip','alert',"Kayıp hayvan modu","Bulan kişi sadece iletişim bilgisini görür, sağlık bilgisi kodla korunur.","Kayıp hayvanın sahibine ulaşamaması.",'bulan/x'],
+['sahip','petvet','shield',"PETVET kaydı ve pasaport takibi","Mikroçip, pasaport ve PETVET kaydının durumu karnede görünür; adres ve sahip değişikliği bildirimi hatırlatılır.","Zorunlu kaydı unutan sahip, ceza riski ve seyahatte eksik belge.",'sahip/saglik'],
+['sahip','erecete','pill',"E-reçete bağlantılı ilaç planı","Hekimin e-reçete numarası ve doz planı karnede durur. Bakanlığın ilaç takip sistemine dokunmaz, yanında çalışır.","Kaybolan reçete, eczanede yanlış ilaç.",'sahip/saglik'],
+['sahip','refill','bag',"İlaç tekrar talebi","Sürekli kullanılan ilaç bitmeden tek tuşla istenir, hekim onaylar.","'İlacım bitti' telefonları.",'sahip/ana'],
+['sahip','triyaj','alert',"Acil mi? yönlendirmesi","Belirtiye göre 'hemen arayın' ya da 'randevu alın' der; teşhis koymaz.","Gereksiz acil aramalar ve geç kalınan gerçek aciller.",'sahip/ana'],
+['sahip','muayeneozet','doc',"Hekim onaylı muayene özeti","Muayeneden sonra hekimin onayladığı sade özet sahibine düşer.","Muayenede söylenenlerin unutulup tekrar sorulması.",'sahip/belge'],
+['sahip','fatura','doc',"Fatura ve ödeme geçmişi","Her ziyaretin faturası ve ödemesi sayfada durur.","Fatura kopyası isteyen telefonlar.",'sahip/belge'],
+['sahip','sigorta','shield',"Sigorta belge paketi","Poliçe bilgisi tutulur; fatura, rapor ve mikroçip bilgisi tek pakette sigortaya hazırlanır.","Sigorta başvurusu için belge toplama yükü.",'sahip/belge'],
+['sahip','davranis','paw',"Davranış ve bakım notları","Korku, ağızlık ihtiyacı, kedi dostu muayene gibi notlar ekibe önceden görünür.","Stresli muayene ve yaralanma riski.",'sahip/profil'],
+['sahip','bakici','users',"Bakıcıya süreli erişim","Tatilde bakıcıya süreli link verilir; sadece günlük bakım ve acil bilgiler görünür.","Bakıcının her şeyi telefonla sorması.",'sahip/profil'],
+['sahip','duzenle','pen',"Sahip bilgilerini kendisi günceller","Telefon, adres ve acil kişi sahip tarafından güncellenir, klinik onaylar.","Eski numaraya giden hatırlatmalar.",'sahip/profil'],
+['sahip','hikaye','heart',"Hayatının hikâyesi","Yavruluktan bugüne aşılar, kilo, fotoğraflar ve operasyonlar tek zaman çizelgesinde.","Dağınık geçmiş ve kurulamayan duygusal bağ.",'sahip/profil'],
+['sahip','vefat','heart',"Vefat ve sahip değişikliği","Vefat bildirilince bütün hatırlatmalar durur; sahip değişikliği kayıtla aktarılır.","Kaybeden aileye giden aşı mesajı gibi yaralayan hatalar.",'sahip/profil'],
+['sahip','afis','print',"Kayıp ilanı afişi","Kayıp modunda fotoğraflı ve QR'lı ilan kendiliğinden hazırlanır.","Panik anında afiş hazırlamakla geçen zaman.",'bulan/x'],
+['kapi','vitrin','qr',"Kapıdaki QR ve beni arayın","Klinik kapalıyken okutulur, randevu alınır ya da numara bırakılır.","Kapıdan dönen ve bir daha gelmeyen müşteri.",'kapi/x'],
+['kapi','acil','map',"Acil yönlendirme","Mesai dışında en yakın 24 saat açık kliniğe yol tarifi.","Gece gelen çaresiz aramalar.",'kapi/x'],
+['kapi','bot','chat',"WhatsApp otomatik asistan ve sık sorulanlar","Saat, ücret, adres gibi sorular kendiliğinden yanıtlanır.","Aynı soruları gün boyu cevaplamak.",'kapi/x'],
+['kapi','sezon','sun',"Yaz sezonu modu","Şile'ye tatile gelenler için hızlı kayıt.","Sezonluk müşterinin kayıt derdi.",'kapi/x'],
+['klinik','ozet','home',"Günlük özet","Bugünün randevuları, yatan hastalar ve geri arama talepleri.","Sabah 'bugün kimler var' karmaşası.",'klinik/bugun'],
+['klinik','panel','search',"Hasta kayıtları ve hekim notları","Kayıt, not ve randevu tek ekranda; not yazılınca sahibin sayfasına düşer.","Defter, Excel ve dağınık notlar.",'klinik/hasta'],
+['klinik','toplu','bell',"Toplu hatırlatma ve otomasyonlar","Aşı, ameliyat sonrası, yorum ve doğum günü mesajları kendiliğinden gider.","Elle mesaj yazmak.",'klinik/hatir'],
+['klinik','rapor','chart',"Aylık rapor ve kazanç hesabı","Kaç randevu, kaç hatırlatma, kaç müşteri döndü.","Sistemin ne kazandırdığını bilmemek.",'klinik/rapor'],
+['klinik','yetki','users',"Personel yetkileri","Hekim, asistan ve sekreter farklı şeyler görür.","Herkesin her bilgiye erişmesi.",'klinik/ayar'],
+['klinik','aktar','upload',"Eski kayıtların aktarımı","Defter ve Excel kayıtları sisteme taşınır, kurulumda yapılır.","Sıfırdan kayıt girme yükü.",'klinik/ayar'],
+['klinik','marka','brush',"Kliniğe özel marka","Logo ve renk kliniğin; müşteri her açışta SuVita'yı görür.","Başkasının uygulamasını tanıtmak.",'klinik/ayar'],
+['klinik','kvkk','db',"KVKK, yedekleme ve veri sahipliği","Açık rıza, günlük yedek; veriler kliniğindir.","Yasal risk ve veri kaybı korkusu.",'klinik/ayar'],
+['klinik','takip','home',"Akıllı takip merkezi","Her takibin sorumlusu, saati ve sonucu; gecikenler, devir, aile okudu onayı, yeni randevu ve katkı raporu.","Unutulan geri aramalar, kimin ne söz verdiği belirsizliği.",'klinik/bugun'],
+['klinik','resmiwa','chat',"Resmi WhatsApp altyapısı","Mesajlar kişisel numaradan değil, onaylı WhatsApp Business API şablonlarıyla gider.","Numaranın engellenmesi ve kural ihlali.",'klinik/hatir'],
+['klinik','tarife','chart',"Asgari ücret tarifesi uyumu","Kampanya ve indirimler oda tarifesinin altına düşmez; kazanç hesabı tarifeyle başlar.","Tarifeye aykırı fiyat riski.",'klinik/rapor'],
+['klinik','deontoloji','shield',"Duyuru ve reklam uyumu","Her ilan ve paylaşım meslek kurallarına göre kontrol listesinden geçer.","Odadan gelebilecek disiplin riski.",'klinik/ayar'],
+['pazar','google','map',"Google işletme profili","Saatler, fotoğraflar ve yorum yanıtları güncel kalır.","'Nerdesiniz, açık mısınız' telefonları.",'pazar/google'],
+['pazar','reklam','ad',"Google reklamı","'Şile veteriner' aramalarında üstte çıkar, randevuya götürür.","Yeni müşteriyi şansa bırakmak.",'pazar/google'],
+['pazar','site','web',"Tanıtım sitesi","Hizmetler, ekip, adres ve randevu tek yerde.","Dijitalde görünmemek.",'pazar/site'],
+['pazar','insta','insta',"Instagram içerikleri","Aylık paylaşım planı ve hazır içerikler.","'Ne paylaşsak' derdi.",'pazar/insta'],
+['pazar','baski','print',"Klinik içi baskılar","Poster, masa QR standı, kartvizit ve künye tasarımları.","Dijital ile fiziksel arasındaki kopukluk.",'pazar/baski'],
+['pazar','yorum','star',"Yorum isteme","Muayeneden sonra memnun müşteriye yorum linki gider.","Profilin büyümemesi.",'pazar/ag'],
+['pazar','barinak','heart',"Barınak ve sokak hayvanı modülü","Gönüllülerle sokak hayvanlarının aşı takibi.","Sosyal sorumluluğu görünür kılamamak.",'pazar/ag'],
+['pazar','isbirlik','users',"Çevre işbirlikleri","Pet shop, pansiyon ve kuaförlerle karşılıklı yönlendirme.","Tek başına müşteri aramak.",'pazar/ag'],
+['pazar','petvetkamp','bell',"Mikroçip ve PETVET kampanyası","Kaydı eksik görünen hastalara zorunlu kayıt hatırlatması gider.","Zorunluluk döneminde kaçan çip ve kayıt işleri.",'pazar/ag'],
+['pazar','kedidostu','paw',"Kedi dostu muayene","Kedilere ayrı bekleme, sakin muayene düzeni sitede ve profilde anlatılır.","Kedi sahiplerinin stresli muayene korkusu.",'pazar/site']
+];
+const GROUPS={sahip:'Hayvan sahibinin telefonunda',kapi:'Kapıda ve kapalıyken',klinik:'Klinik ekibinin panelinde',pazar:'Tanıtım ve yeni müşteri'};
+
+const MODES=[['sahip','Hayvan sahibi'],['bulan','Kartı bulan kişi'],['kapi','Kapıdaki QR'],['klinik','Klinik paneli'],['pazar','Tanıtım ve reklam']];
+const NAVS={sahip:[['ana','Ana sayfa','home'],['saglik','Sağlık','heart'],['bakim','Bakım','bowl'],['belge','Belgeler','doc'],['profil','Profil','user']],klinik:[['bugun','Bugün','home'],['hasta','Hastalar','search'],['hatir','Mesajlar','bell'],['rapor','Rapor','chart'],['ayar','Ayarlar','gear']],pazar:[['google','Google','map'],['site','Site','web'],['insta','Instagram','insta'],['baski','Baskılar','print'],['ag','Çevre','users']]};
+const EXPL={
+'sahip/ana':["Cips'in ana sayfası","Kart okutulunca açılan ilk ekran. Sahibi bugün ne yapacağını, aşıya kaç gün kaldığını ve ilacını bir bakışta görür."],
+'sahip/saglik':["Dijital sağlık karnesi","Veterinerdeki bütün bilgi sahibin cebinde: iyileşme süreci, organ durumu, kilo, aşı takvimi ve cinse özel öneriler."],
+'sahip/bakim':["Beslenme ve egzersiz","Hekimin verdiği program her zaman ulaşılabilir. Mama bitmeden klinik haber verir."],
+'sahip/belge':["Belgeler ve imza","Raporlar, seyahat belgesi ve onam formları kâğıtsız, her an indirilebilir."],
+'sahip/profil':["Aile, sadakat ve ayarlar","Birden fazla hayvan, aile üyeleri, sadakat puanı, dil ve kayıp modu tek yerden yönetilir."],
+'bulan/x':["Kartı bulan kişi ne görür?","Kayıp bir hayvanın kartını yabancı biri okuttuğunda sadece iletişim yolu görünür. Sağlık geçmişi sahibin telefonuna gelen kodla açılır."],
+'kapi/x':["Kapıdaki QR","Klinik kapalıyken camdaki QR ya da NFC etiketi okutulur. Gelen kişi kaybolmaz: randevu alır, numara bırakır ya da sorusunu sorar."],
+'klinik/bugun':["Klinik paneli: bugün","Ekip sabah açınca günün randevularını, yatan hastaları ve geri arama taleplerini görür. Yatan hastaya yazılan güncelleme anında sahibine gider."],
+'klinik/hasta':["Hasta kayıtları","Hekim not yazar, not sahibin sayfasındaki 'Hekim notları' bölümüne düşer. Her şey bu panelden beslenir."],
+'klinik/hatir':["Mesajlar ve otomasyonlar","Hatırlatmalar tek tuşla ya da kendiliğinden gider. Hangi mesajın otomatik gideceğini klinik seçer."],
+'klinik/rapor':["Rapor ve kazanç","Sistemin ayda ne kazandırdığı sayılarla görünür. Kazanç hesabıyla kendi rakamlarınızı deneyin."],
+'klinik/ayar':["Ayarlar ve güvenlik","Renk ve logo, personel yetkileri, eski kayıtların aktarımı, yedekleme ve KVKK."],
+'pazar/google':["Google'da görünürlük","İşletme profili düzenli tutulur, yorumlara yanıt verilir, 'Şile veteriner' aramalarında reklam çıkar."],
+'pazar/site':["Tanıtım sitesi","Hizmetler, ekip, adres ve randevu butonu. Sağlık karnesi de bu sitenin içinde, kliniğin adıyla durur."],
+'pazar/insta':["Instagram planı","Boş duran hesap için aylık hazır içerik planı. Her kare bir paylaşım fikri."],
+'pazar/baski':["Klinik içi baskılar","Dijital sistemi klinikte görünür kılan poster, masa standı, kartvizit, kart ve künye."],
+'pazar/ag':["Çevre ve topluluk","Yorum isteme, barınak ve sokak hayvanı takibi, mahalledeki işletmelerle işbirliği."]};
+const ORDER=Object.keys(EXPL);
+
+const PETS={
+cips:{n:'Cips',sym:'dog',br:'Golden Retriever',info:'3 yaş · erkek · 32,4 kg',due:['Kuduz aşısı',12,365],
+ vax:[['Kuduz aşısı',12,'w'],['Dış parazit (kene, pire)',5,'w'],['İç parazit',34,'o'],['Karma aşı',96,'o'],['Bronşin (KC)',150,'o']],
+ rout:[['Diş temizliği',95,'Diş taşı başlangıcı var'],['Kısırlaştırma görüşmesi',40,'İyileşme bitince değerlendirilecek']],
+ med:['Antibiyotik','5 günlük kürün 3. günü','20:00'],
+ tasks:[['08:00','Sabah maması, 190 g'],['08:15','Eklem desteği, 1 tablet'],['18:00','15 dk tasmalı yürüyüş'],['19:30','Akşam maması, 190 g'],['20:00','Antibiyotik, akşam dozu'],['21:00','Bacak bölgesini kontrol et']],
+ inj:['Sol arka bacak kırığı',-56,8,12,[[-56,'Ameliyat, plak uygulandı',1],[-42,'Dikişler alındı',1],[-21,'Fizyoterapi başladı',1],[7,'Kontrol röntgeni',2],[28,'Serbest koşu (planlanan)',0]],'Merdiven ve atlamadan kaçının. Kontrol röntgeninde kemik kaynaması değerlendirilecek.'],
+ org:[['Kalp','o','Normal','Ritim düzenli, üfürüm yok'],['Akciğer','o','Normal','Solunum sesleri temiz'],['Karaciğer','w','Takipte','ALT hafif yüksek, 1 ay sonra tekrar bakılacak'],['Böbrek','o','Normal','Kan değerleri iyi'],['Deri','w','Hafif alerji','Kaşıntıda şampuan programı'],['Eklemler','w','İyileşiyor','Sol arka bacak, 8. hafta']],
+ kg:[['Haz',30.8],['Ağu',31.2],['Eki',32.6],['Kas',32.9],['Ara',32.4]],goal:'31 kg',
+ breed:[['Kalça ve dirsek displazisi',"Golden'larda sık görülür. Kiloyu hedefte tutmak ve kaygan zeminden kaçınmak eklemleri korur."],['Cilt alerjileri','Kaşıntı, kızarıklık ve kulak kaşıma ilk işaretlerdir. Mama değişikliğini hekiminize danışın.'],['Kulak enfeksiyonu','Sarkık kulaklar nem tutar. Yüzme ve banyodan sonra kulakları kurulayın.'],['Kilo alma eğilimi','Ödül mamaları günlük kalorinin onda birini geçmemeli.'],['Yıllık check-up','Yaş ilerledikçe kan tahlili ve muayene erken teşhis sağlar.']],
+ food:[['380 g','günlük'],['2','öğün'],['2,5 L','su']],foodRows:[['Mama','Büyük ırk, eklem destekli yetişkin mama'],['Seviye','Yetişkin, orta aktivite (iyileşme dönemi)'],['Sabah · akşam','190 g + 190 g'],['Ödül maması','Günde en çok 30 g'],['Takviye','Eklem desteği, günde 1 tablet']],foodNote:'Hedef kilo 31 kg. Kırık iyileşirken hareket az olduğu için porsiyonu artırmayın.',
+ week:[['Pzt',15],['Sal',15],['Çar',20],['Per',15],['Cum',20],['Cmt',25],['Paz',10]],weekNote:'Bu hafta yalnızca tasmalı, düz zeminde yürüyüş. Koşu ve top oyunu 12. haftadan sonra.',
+ docs:[['Kan tahlili',-14,'Hemogram normal. ALT 112 U/L (hafif yüksek). Böbrek değerleri normal. Bir ay sonra tekrar önerilir.'],['Röntgen · sol tibia',-21,'Plak yerinde, kemik kaynaması başlamış. Hizalanma iyi.'],['Ameliyat raporu',-56,'Sol tibia kırığı plak ve vidalarla sabitlendi. Komplikasyon yok.'],['Aşı karnesi',0,'Kuduz, karma aşı, Bronşin ve parazit uygulamalarının tamamı tarihleriyle.']],
+ chip:'900 1150 0042 ****',bday:3,mamaDays:6},
+pamuk:{n:'Pamuk',sym:'cat',br:'Van kedisi',info:'5 yaş · dişi · 4,1 kg',due:['Taburcu (tahmini)',1,3],inpatient:true,
+ vax:[['İç parazit',8,'w'],['Karma aşı (kedi)',20,'o'],['Kuduz aşısı',64,'o']],
+ rout:[['Diş kontrolü',120,'Normal']],
+ med:['Böbrek diyeti ve ilaç','Klinikte uygulanıyor','09:00'],
+ tasks:[['—','Pamuk klinikte, görevler ekipte']],
+ inj:['Böbrek taşı tedavisi',-2,1,2,[[-2,'Acil başvuru, serum başladı',1],[-1,'Ultrason ve kan tahlili',1],[0,'Gözlem ve iştah takibi',2],[1,'Tahmini taburcu',0]],'Taburcu sonrası bol su içmesi ve böbrek diyeti önemli.'],
+ org:[['Böbrek','w','Tedavide','Değerler düşüyor'],['Mesane','w','Takipte','Taş küçülüyor'],['Kalp','o','Normal',''],['Karaciğer','o','Normal','']],
+ kg:[['Ağu',4.4],['Eki',4.3],['Ara',4.1]],goal:'4,3 kg',
+ breed:[['Böbrek sağlığı','Yaşla birlikte böbrek sorunları artar. Yıllık kan tahlili önemlidir.'],['Tüy bakımı','Uzun tüyler haftada iki kez taranmalı.'],['Su sevgisi','Van kedileri suyla oynamayı sever; su kabını taze ve dolu tutun.']],
+ food:[['60 g','günlük'],['3','öğün'],['250 ml','su']],foodRows:[['Mama','Böbrek destekli kedi diyeti'],['Öğün','Sabah, öğle, akşam'],['Ödül','Tedavi süresince yok']],foodNote:'Taburcu sonrası diyet hekim kontrolünde sürer.',
+ week:null,weekNote:'',
+ docs:[['Ultrason raporu',-1,'Sol böbrekte 4 mm taş. Mesane duvarı normal.'],['Kan tahlili',-1,'Üre ve kreatinin yüksek, tedaviyle düşüş bekleniyor.']],
+ chip:'900 1150 0077 ****',bday:120,mamaDays:20}
+};
+
+const S={mode:'sahip',scr:{sahip:'ana',klinik:'bugun',pazar:'google'},pet:'cips',lang:'tr',lost:false,photo:{},done:{cips:new Set([0,1])},medDone:false,
+ notes:[[-21,'Fizyoterapiye başlandı. Evde günde iki kez 5 dakika pasif hareket egzersizi yapın.']],
+ upd:[['08:10','Sabah kontrolü yapıldı, ateşi normal.'],['10:30','Mamasının yarısını yedi.'],['13:05','Serum değiştirildi, keyfi yerinde.']],
+ postop:{}, called:new Set(), remSent:new Set(), auto:[1,1,1,1,0,1], brand:'#0b5d63', role:0, imported:false, signed:false, consent:[1,1,0]};
+
+const TR={tr:{hi:'Merhaba',today:'Bugün',quick:'Hızlı işlemler',book:'Randevu al',med:'İlaç hatırlatması',gave:'Verdim',days:'gün kaldı',done:'tamamlandı',loyal:'Sadakat kartı',order:'Ayırt'},en:{hi:'Hello',today:'Today',quick:'Quick actions',book:'Book a visit',med:'Medication reminder',gave:'Given',days:'days left',done:'done',loyal:'Loyalty card',order:'Reserve'}};
+const t=k=>TR[S.lang][k];
+
+const av=p=>S.photo[p]?`<img src="${S.photo[p]}" alt="">`:`<svg viewBox="0 0 200 200" role="img" aria-label="${PETS[p].n}"><use href="#${PETS[p].sym}"/></svg>`;
+const ring=(n,max,lab)=>{const o=Math.max(0,Math.min(264,264*(n/max)));return `<div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42" style="--o:${264-o}"/></svg><span><span><b>${n}</b>${lab}</span></span></div>`};
+
+/* ---------- owner ---------- */
+function topOwner(){
+ const p=PETS[S.pet];
+ return `<div class="top"><div class="pets">${Object.keys(PETS).map(k=>`<button data-a="pet:${k}" class="${k===S.pet?'on':''}">${PETS[k].n}</button>`).join('')}<button data-a="addpet">+ Ekle</button></div>
+ <div class="who"><button class="av" data-a="photo" aria-label="Fotoğraf değiştir">${av(S.pet)}<small>Fotoğraf ekle</small></button>
+ <div><h3>${p.n}</h3><p>${p.br}</p><p>${p.info}</p><div class="tags"><span class="c t">Mikroçip kayıtlı</span>${S.lost&&S.pet==='cips'?'<span class="c r">Kayıp</span>':''}</div></div></div></div>`;
+}
+function scrAna(){
+ const p=PETS[S.pet],dn=S.done[S.pet]||(S.done[S.pet]=new Set());
+ let h=topOwner();
+ if(p.inpatient){
+  h+=`<div class="bx lift"><div class="ringrow">${ring(p.due[1],p.due[2],'gün')}<div><b class="d" style="font-size:20px">${p.n} klinikte, gözlem altında</b><p class="mute" style="margin:4px 0 8px;font-size:14px">Tahmini taburcu ${fd(1)}</p><button class="btn sm" data-a="call">Kliniği ara</button></div></div></div>
+  <div class="bx"><h4>Canlı güncellemeler <small>bugün</small></h4><ul class="tl">${S.upd.slice().reverse().map((u,i)=>`<li class="${i===0?'n':'d'}"><b>${esc(u[1])}</b><span class="mute">${esc(u[0])} · SuVita ekibi</span></li>`).join('')}</ul><div class="note">Klinik panelden "Mamasını yedi" gibi bir güncelleme girince burada hemen görünür.</div></div>`;
+ }else{
+  h+=`<div class="bx lift"><div class="ringrow">${ring(p.due[1],60,t('days'))}<div><b class="d" style="font-size:20px">${S.lang==='en'?'Rabies vaccine':p.due[0]}</b><p class="mute" style="margin:2px 0 8px;font-size:14px">${fd(p.due[1])} · WhatsApp ile hatırlatılacak</p><button class="btn sm s" data-a="randevu:Aşı">${t('book')}</button></div></div></div>`;
+  h+=`<button class="ban b" data-a="bday">${ic('gift')}<p><b>${p.n}'in doğum günü ${p.bday} gün sonra!</b>Klinikte küçük bir hediye seni bekliyor. Kutlamak için dokun.</p></button>`;
+  h+=`<div class="ban k">${ic('leaf')}<p><b>Şile'de kene mevsimi</b>Ormanlık yürüyüşten sonra kulak arkası ve pati aralarını kontrol edin.</p></div>`;
+  h+=`<div class="bx"><h4>${t('med')} <small>${p.med[1]}</small></h4><div class="list"><div><span><b>${p.med[0]}</b><small>Akşam dozu · ${p.med[2]}</small></span>${S.medDone?'<span class="c o">Verildi</span>':`<button class="btn sm" data-a="med">${t('gave')}</button>`}</div><div><span><b>Eklem desteği</b><small>Kutuda 6 tablet kaldı</small></span>${S.refill?'<span class="c w">Hekim onayında</span>':'<button class="btn sm l" data-a="refill">Tekrar iste</button>'}</div></div></div>`;
+  h+=`<div class="bx"><h4>${t('today')} <small>${dn.size} / ${p.tasks.length} ${t('done')}</small></h4>${p.tasks.map((x,i)=>`<label class="chk ${dn.has(i)?'d':''}"><input type="checkbox" data-task="${i}" ${dn.has(i)?'checked':''}><time>${x[0]}</time><span>${x[1]}</span></label>`).join('')}</div>`;
+ }
+ h+=`<button class="ban b" data-a="triage" style="background:var(--sandsoft)">${ic('alert')}<p><b>Acil mi, değil mi?</b>Belirtiyi seçin, ne yapmanız gerektiğini söyleyelim. Teşhis koymaz.</p></button>`;
+ h+=`<div class="bx"><h4>${t('quick')}</h4><div class="qa">
+ <button data-a="randevu:Muayene">${ic('cal')}Randevu</button><button data-a="randevu:Video danışma">${ic('video')}Video danışma</button><button data-a="randevu:Evde ziyaret">${ic('home')}Evde ziyaret</button><button data-a="randevu:Pansiyon">${ic('bed')}Pansiyon</button>
+ <button data-a="randevu:Kuaför">${ic('cut')}Kuaför</button><button data-a="preform">${ic('form')}Ön görüşme</button><button data-a="call">${ic('phone')}Ara</button><button data-a="wa">${ic('chat')}WhatsApp</button></div></div>`;
+ if(!p.inpatient)h+=`<div class="bx"><h4>Mama <small>${p.mamaDays} gün yetecek</small></h4><div class="track" style="--w:${p.mamaDays/30*100}%"><i></i></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px"><span class="mute" style="font-size:14px">Mamanız bitmek üzere. Klinikten ayırtalım mı?</span><button class="btn sm s" data-a="mama">${t('order')}</button></div></div>`;
+ h+=`<div class="bx"><h4>Hekim notları</h4>${S.notes.map(n=>`<div class="note" style="margin-top:6px"><small class="mute">${fd(n[0])} · Vet. Hek. Cihan Yıldırım</small><br>${esc(n[1])}</div>`).join('')}</div>`;
+ return `<div class="pg">${h}</div>`;
+}
+function scrSaglik(){
+ const p=PETS[S.pet],j=p.inj,po=S.postop;
+ let h=topOwner();
+ h+=`<div class="bx lift"><h4>İyileşme takibi <small>${j[2]}. hafta / ${j[3]}</small></h4><b>${j[0]}</b><p class="mute" style="margin:2px 0 8px;font-size:14px">${fd(j[1])} başladı · ${-j[1]} gün geçti</p><div class="track" style="--w:${j[2]/j[3]*100}%"><i></i></div>
+ <ul class="tl">${j[4].map(s=>`<li class="${s[2]===1?'d':s[2]===2?'n':''}"><b>${s[1]}</b><span class="mute">${fd(s[0])}</span></li>`).join('')}</ul><div class="note">${j[5]}</div></div>`;
+ h+=`<div class="bx"><h4>Ameliyat sonrası kontrol <small>bugünün soruları</small></h4>
+ ${[['İştahı nasıl?',['İyi','Az','Yok']],['Yara yeri nasıl?',['Temiz','Kızarık','Akıntı var']],['Enerjisi nasıl?',['Normal','Durgun']]].map((q,qi)=>`<p style="margin:8px 0 6px;font-weight:800;font-size:14px">${q[0]}</p><div class="chips">${q[1].map(o=>`<button data-a="po:${qi}:${o}" class="${po[qi]===o?'on':''}">${o}</button>`).join('')}</div>`).join('')}
+ <div style="display:flex;gap:8px;margin-top:12px"><button class="btn l sm" data-a="poPhoto">${ic('upload')} Fotoğraf yükle</button><button class="btn sm" data-a="poSend">Hekime gönder</button></div><p class="mute" id="poMsg" style="font-size:13px;margin:8px 0 0">${po.sent?'Gönderildi. "Kızarık" ya da "Akıntı var" seçilirse klinik hemen arar.':'1., 3. ve 7. günde bu sorular otomatik gelir.'}</p></div>`;
+ h+=`<div class="bx"><h4>Sağlık durumu <small>son kontrol ${fd(-14)}</small></h4><div class="og">${p.org.map(o=>`<div><b>${o[0]}</b><span class="c ${o[1]}">${o[2]}</span>${o[3]?`<small>${o[3]}</small>`:''}</div>`).join('')}</div></div>`;
+ h+=`<div class="bx"><h4>Resmi kayıtlar <small>PETVET</small></h4><div class="list"><div><span><b>PETVET kaydı</b><small>Ev Hayvanı Kayıt Sistemi</small></span><span class="c o">Kayıtlı</span></div><div><span><b>Mikroçip</b><small>${p.chip}</small></span><span class="c o">Okunuyor</span></div><div><span><b>Ev hayvanı pasaportu</b><small>Uçak ve otobüs yolculuğunda istenir</small></span><span class="c o">Var</span></div></div><div class="note">Adres ya da sahip değişirse PETVET'e bildirim gerekir. Kliniğe söyleyin, sizin yerinize hatırlatalım.</div></div>`;
+ h+=`<div class="bx"><h4>İlaç planı <small>e-reçete</small></h4><div class="list"><div><span><b>${p.med[0]}</b><small>E-reçete no 2026-SV-0418 (örnek) · ${p.med[1]}</small></span><span class="c w">Devam</span></div></div><p class="mute" style="font-size:12.5px;margin:8px 0 0">Reçete Bakanlığın e-reçete sisteminde düzenlenir; burada sadece numarası ve doz planı görünür.</p></div>`;
+ h+=`<div class="bx"><h4>Aşı ve parazit takvimi</h4><div class="list">${p.vax.map(v=>`<div><span><b>${v[0]}</b><small>${fd(v[1])}</small></span><span class="c ${v[2]}">${v[1]} gün</span></div>`).join('')}</div></div>`;
+ h+=`<div class="bx"><h4>Diş ve kısırlaştırma</h4><div class="list">${p.rout.map(v=>`<div><span><b>${v[0]}</b><small>${v[2]}</small></span><span class="c o">${fd(v[1])}</span></div>`).join('')}</div></div>`;
+ const mn=Math.min(...p.kg.map(k=>k[1]))-1,mx=Math.max(...p.kg.map(k=>k[1]));
+ h+=`<div class="bx"><h4>Kilo takibi <small>hedef ${p.goal}</small></h4><div class="bars s">${p.kg.map(k=>`<div><b>${String(k[1]).replace('.',',')}</b><i style="--h:${(k[1]-mn)/(mx-mn)*100}%"></i>${k[0]}</div>`).join('')}</div></div>`;
+ h+=`<p class="sec">${p.br} için bilgi kartları</p><div class="cards">${p.breed.map(b=>`<article><h5>${b[0]}</h5><p>${b[1]}</p></article>`).join('')}</div><p class="disc">Bilgi amaçlıdır ve hekiminiz tarafından onaylanmıştır. Her durum için veteriner hekiminize danışın.</p>`;
+ return `<div class="pg">${h}</div>`;
+}
+function scrBakim(){
+ const p=PETS[S.pet];
+ let h=topOwner();
+ h+=`<div class="bx lift"><h4>Beslenme programı <small>hekim önerisi</small></h4><div class="kv">${p.food.map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('')}</div><div class="list">${p.foodRows.map(r=>`<div><span class="mute" style="font-size:14px">${r[0]}</span><b style="text-align:right;font-size:14px">${r[1]}</b></div>`).join('')}</div><div class="note">${p.foodNote}</div></div>`;
+ h+=`<div class="bx"><h4>Mama siparişi</h4><div class="list"><div><span><b>${p.foodRows[0][1]}</b><small>${p.mamaDays} gün yetecek kadar kaldı</small></span><button class="btn sm s" data-a="mama">Ayırt</button></div><div><span><b>Kene damlası</b><small>Sonraki uygulama ${fd(5)}</small></span><button class="btn sm l" data-a="mama">Ayırt</button></div></div></div>`;
+ if(p.week){const mx=Math.max(...p.week.map(w=>w[1]));h+=`<div class="bx"><h4>Egzersiz programı <small>dakika / gün</small></h4><div class="bars">${p.week.map(w=>`<div><b>${w[1]}</b><i style="--h:${w[1]/mx*100}%"></i>${w[0]}</div>`).join('')}</div><div class="note">${p.weekNote}</div></div>`;}
+ h+=`<div class="bx"><h4>Mevsim uyarıları</h4><div class="list"><div><span><b>Kene ve pire</b><small>Mart–Kasım arası yoğun, Şile'de ormanlık alanlarda dikkat</small></span>${ic('leaf')}</div><div><span><b>Sıcak çarpması</b><small>Yazın öğle saatlerinde yürüyüş yapmayın, sıcak araçta bırakmayın</small></span>${ic('sun')}</div><div><span><b>Deniz ve kum</b><small>Plajdan sonra patileri ve kulakları tatlı suyla durulayın</small></span>${ic('paw')}</div></div></div>`;
+ return `<div class="pg">${h}</div>`;
+}
+function scrBelge(){
+ const p=PETS[S.pet];
+ let h=topOwner();
+ h+=`<div class="bx lift"><h4>Raporlar</h4><div class="list">${p.docs.map((d,i)=>`<div><span><b>${d[0]}</b><small>${fd(d[1])} · PDF</small></span><button class="btn sm l" data-a="doc:${i}">Aç</button></div>`).join('')}</div></div>`;
+ h+=`<div class="bx"><h4>Muayene özetleri <small>hekim onaylı</small></h4><div class="list"><div><span><b>Kontrol muayenesi</b><small>${fd(-14)} · Vet. Hek. Cihan Yıldırım</small></span><button class="btn sm l" data-a="summary">Oku</button></div></div></div>`;
+ h+=`<div class="bx"><h4>Faturalar ve ödemeler</h4><div class="list"><div><span><b>Kontrol ve kan tahlili</b><small>${fd(-14)} · ödendi</small></span><button class="btn sm l" data-a="invoice">Fatura</button></div><div><span><b>Ameliyat ve yatış</b><small>${fd(-56)} · ödendi</small></span><button class="btn sm l" data-a="invoice">Fatura</button></div></div></div>`;
+ h+=`<div class="bx"><h4>Seyahat ve pasaport belgesi</h4><p class="mute" style="font-size:14px;margin:0 0 10px">Tatil, pansiyon ya da yurt dışı için aşı ve mikroçip bilgileri tek belgede.</p><div id="pp"></div><button class="btn w" data-a="travel">${ic('plane')} Belgeyi oluştur</button></div>`;
+ h+=`<div class="bx"><h4>Onam formları</h4><div class="list"><div><span><b>Genel muayene ve tedavi onamı</b><small>${S.signed?'İmzalandı · bugün':'İmza bekliyor'}</small></span>${S.signed?'<span class="c o">İmzalı</span>':'<button class="btn sm" data-a="sign">İmzala</button>'}</div><div><span><b>Ameliyat onamı</b><small>${fd(-56)} · imzalı</small></span><span class="c o">İmzalı</span></div></div></div>`;
+ h+=`<div class="bx"><h4>Evcil hayvan sigortası</h4><div class="list"><div><span><b>Poliçe bilgisi</b><small>Sigorta şirketi ve poliçe no (sahip girer)</small></span><span class="c o">Eklendi</span></div></div><button class="btn s w" style="margin-top:10px" data-a="insurance">${ic('shield')} Sigorta için belge paketi hazırla</button></div>`;
+ h+=`<div class="bx"><h4>KVKK ve izinler</h4>${[['Aşı ve randevu hatırlatmaları (WhatsApp/SMS)'],['Sağlık bilgilerimin klinikte işlenmesi'],['Kampanya ve doğum günü mesajları']].map((c,i)=>`<div class="tg"><span style="font-size:14px">${c[0]}</span><button class="sw" aria-pressed="${!!S.consent[i]}" data-a="consent:${i}" aria-label="${c[0]}"></button></div>`).join('')}<p class="mute" style="font-size:12.5px;margin:8px 0 0">Aydınlatma metni kayıt sırasında gösterilir, izinler her zaman değiştirilebilir.</p></div>`;
+ return `<div class="pg">${h}</div>`;
+}
+function scrProfil(){
+ let h=topOwner();
+ h+=`<div class="bx lift"><h4>${t('loyal')} <small>SuVita</small></h4><div style="display:flex;gap:8px;margin:6px 0 10px">${[1,2,3,4,5].map(i=>`<span style="flex:1;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:${i<=4?'var(--sand)':'var(--foam)'};border:2px dashed ${i<=4?'transparent':'var(--line)'};color:#0f2a2c">${ic('paw')}</span>`).join('')}</div><p style="margin:0;font-size:14px"><b>4/5 aşı tamam.</b> Bir sonraki aşıda %15 indirim.</p><div class="note">Yıllık kontrol paketi: 2 muayene, kan tahlili, diş kontrolü ve aşılar tek fiyata.</div></div>`;
+ h+=`<div class="bx"><h4>Aile hesabı</h4><div class="list">${Object.keys(PETS).map(k=>`<div><span style="display:flex;gap:10px;align-items:center"><span style="width:40px;height:40px;border-radius:12px;overflow:hidden;display:block">${av(k)}</span><span><b>${PETS[k].n}</b><small>${PETS[k].br}</small></span></span><button class="btn sm l" data-a="pet:${k}">Aç</button></div>`).join('')}<div><span><b>Mehmet K.</b><small>Aile üyesi · görüntüleyebilir</small></span><span class="c o">Bağlı</span></div></div><button class="btn l w" style="margin-top:10px" data-a="invite">${ic('users')} Aile üyesi davet et</button></div>`;
+ h+=`<div class="bx"><h4>Ayarlar</h4>
+ <div class="tg"><span><b>Kayıp modu</b><br><small class="mute">Açılınca kartı okutan herkes kayıp uyarısı görür</small></span><button class="sw" aria-pressed="${S.lost}" data-a="lost" aria-label="Kayıp modu"></button></div>
+ <div class="tg"><span><b>Dil</b><br><small class="mute">Türkçe / English</small></span><div class="chips"><button data-a="lang:tr" class="${S.lang==='tr'?'on':''}">TR</button><button data-a="lang:en" class="${S.lang==='en'?'on':''}">EN</button></div></div>
+ <div class="tg"><span><b>Fotoğraf</b><br><small class="mute">${PETS[S.pet].n} için yeni fotoğraf</small></span><button class="btn sm l" data-a="photo">Yükle</button></div>
+ <div class="tg"><span><b>Bildirim kanalı</b><br><small class="mute">Hatırlatmalar nereden gelsin?</small></span><div class="chips"><button class="on">WhatsApp</button><button>SMS</button></div></div></div>`;
+ h+=`<div class="bx"><h4>${PETS[S.pet].n}'in hikâyesi</h4><ul class="tl">${(S.pet==='cips'?[[-1000,'Yavru olarak aileye katıldı',1],[-990,'İlk muayene ve karma aşı',1],[-900,'Mikroçip ve PETVET kaydı',1],[-640,'İlk doğum günü · 24 kg',1],[-56,'Bacak kırığı ameliyatı',1],[0,'İyileşmenin 8. haftası · 32,4 kg',2]]:[[-1800,'Aileye katıldı',1],[-1790,'İlk aşılar',1],[-2,'Böbrek taşı tedavisi başladı',2]]).map(s=>`<li class="${s[2]===2?'n':'d'}"><b>${s[1]}</b><span class="mute">${add(s[0]).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})}</span></li>`).join('')}</ul><button class="btn l sm" data-a="photo">${ic('upload')} Bu ana fotoğraf ekle</button></div>`;
+ h+=`<div class="bx"><h4>Davranış ve bakım notları <small>ekip görür</small></h4><div class="chips" style="flex-wrap:wrap">${['Veteriner korkusu var','Muayenede ağızlık gerekmez','Ödülle sakinleşir','Kedilerle bekletmeyin'].map(x=>`<button class="on">${x}</button>`).join('')}</div><p class="mute" style="font-size:13px;margin:8px 0 0">Randevudan önce ekibin ekranına düşer, muayene daha sakin geçer.</p></div>`;
+ h+=`<div class="bx"><h4>Erişim ve bilgiler</h4><div class="list"><div><span><b>Bakıcıya erişim ver</b><small>Süreli link, sadece günlük bakım</small></span><button class="btn sm l" data-a="sitter">Ver</button></div><div><span><b>Bilgilerimi güncelle</b><small>Telefon, adres, acil kişi</small></span><button class="btn sm l" data-a="editinfo">Düzenle</button></div><div><span><b>Vefat ya da sahip değişikliği</b><small>Hatırlatmalar durur, kayıt aktarılır</small></span><button class="btn sm l" data-a="passing">Bildir</button></div></div></div>`;
+ h+=`<div class="bx"><h4>Randevularım</h4><div class="list"><div><span><b>Kontrol röntgeni</b><small>${fd(7)} · 10:15</small></span><span class="c o">Onaylı</span></div><div><span><b>Kuduz aşısı</b><small>${fd(12)}</small></span><button class="btn sm s" data-a="randevu:Aşı">Saat seç</button></div></div></div>
+ <p class="disc">Hayvan sahibi bilgileri örnektir.</p>`;
+ return `<div class="pg">${h}</div>`;
+}
+/* ---------- finder ---------- */
+function scrBulan(){
+ return `<div class="pg">${S.lost?`<div class="lostbar">Cips kayıp olarak işaretlendi · ${fd(0)}</div>`:''}
+ <div class="top" style="text-align:center;padding-bottom:40px"><div class="av" style="margin:0 auto 10px;width:130px;height:130px;border-radius:40px">${av('cips')}</div><h3>Merhaba, ben Cips!</h3><p>${S.lost?'Kayboldum. Ailemle buluşmama yardım eder misin?':'Bu kart SuVita Veteriner Kliniği kaydıma ait.'}</p></div>
+ <div class="bx lift"><button class="btn s w" data-a="owner" style="font-size:17px">${ic('phone')} Sahibine haber ver</button><button class="btn l w" style="margin-top:8px" data-a="shareloc">${ic('map')} Bulduğum yeri paylaş</button><button class="btn l w" style="margin-top:8px" data-a="call">SuVita'yı ara</button><p class="mute" style="font-size:13px;margin:10px 0 0">Sahibin telefon numarası gizli tutulur; bildirim ve arama klinik üzerinden yönlendirilir.</p></div>
+ <div class="bx"><div class="list"><div><span>Kuduz aşısı</span><span class="c o">Geçerli</span></div><div><span>Özel durum</span><b style="font-size:14px;text-align:right">Bacağı iyileşiyor, koşturmayın</b></div><div><span>Mikroçip</span><b style="font-size:14px">${PETS.cips.chip}</b></div></div></div>
+ <div class="bx"><div style="display:flex;gap:12px;align-items:center"><span style="width:44px;height:44px;border-radius:14px;background:var(--sandsoft);display:grid;place-items:center;flex:none">${ic('lock')}</span><span><b>Sağlık geçmişi gizli</b><br><small class="mute">Sahibinin telefonuna gelen kodla açılır</small></span></div>
+ <form id="otp" style="display:flex;gap:8px;margin-top:12px"><input class="fld" id="otpIn" inputmode="numeric" maxlength="4" placeholder="Kod" aria-label="Doğrulama kodu" style="letter-spacing:8px;text-align:center"><button class="btn">Aç</button></form><p class="mute" id="otpMsg" style="font-size:13px;margin:8px 0 0">Demo kodu: 1234</p></div>
+ ${S.lost?`<div class="bx"><h4>Kayıp ilanı</h4><p class="mute" style="font-size:14px;margin:-4px 0 10px">Fotoğraflı, QR'lı ilan hazır. Mahalle gruplarında paylaşın ya da basın.</p><button class="btn s w" data-a="poster">${ic('print')} İlanı göster</button><div class="note">Kayıp durumunu PETVET'e de bildirin; böylece mikroçipi okuyan her klinik görür.</div></div>`:''}
+ <div class="bx"><p style="margin:0;font-size:14px">Kayıp modunu açıp kapatmak için <button class="btn sm l" data-a="lost">${S.lost?'Kayıp modunu kapat':'Kayıp modunu aç'}</button></p></div></div>`;
+}
+/* ---------- door ---------- */
+const HRS=[['Pazartesi','09:00','19:00'],['Salı','09:00','19:00'],['Çarşamba','09:00','19:00'],['Perşembe','09:00','19:00'],['Cuma','09:00','19:00'],['Cumartesi','10:00','17:00'],['Pazar',null,null]];
+const BOT=[['Kaça kadar açıksınız?',()=>{const s=status();return s[0]?`Şu an açığız, bugün ${s[2]}'a kadar buradayız.`:`Şu an kapalıyız. ${s[1]} Randevunuzu buradan hemen alabilirsiniz.`}],['Aşı ücreti ne kadar?',()=>'Aşı ücretleri aşının türüne göre değişir. Hayvanınızın türünü ve yaşını yazarsanız ekibimiz size net bilgi verir.'],['Adresiniz nerede?',()=>'Kumbaba Cd. No:14/1, Şile. Yol tarifi için konum linkini gönderiyorum.'],['Acil durum var',()=>'Hemen 0535 625 70 20 numarasını arayın. Mesai dışındaysak size en yakın 24 saat açık kliniği ve yol tarifini gönderiyorum.'],['Randevu almak istiyorum',()=>'Uygun saatleri görmek için Randevu al butonuna dokunun, 1 dakika sürer.']];
+let botLog=[];
+function status(){const wd=(NOW.getDay()+6)%7,m=NOW.getHours()*60+NOW.getMinutes(),tm=s=>+s.slice(0,2)*60+ +s.slice(3),d=HRS[wd];
+ if(d[1]&&m>=tm(d[1])&&m<tm(d[2]))return[1,'',d[2]];
+ let n=(d[1]&&m<tm(d[1]))?0:1;while(!HRS[(wd+n)%7][1])n++;const nd=HRS[(wd+n)%7];
+ return[0,(n===0?'Bugün':n===1?'Yarın':nd[0])+' '+nd[1]+"'da açılıyoruz.",''];}
+function scrKapi(){
+ const s=status(),wd=(NOW.getDay()+6)%7;
+ return `<div class="pg"><div class="top" style="padding-bottom:40px"><p>Kumbaba Cd. No:14/1, Şile</p><h3 style="font-size:28px;margin-top:4px">SuVita Veteriner Kliniği</h3><p>Cihan Yıldırım ve Özlem Yıldırım</p></div>
+ <div class="bx lift"><div class="status"><span class="lamp" style="background:${s[0]?'var(--leaf)':'var(--coral)'};color:${s[0]?'var(--leaf)':'var(--coral)'}"></span>${s[0]?'Şu an açığız':'Şu an kapalıyız'}</div><p class="mute" style="margin:6px 0 12px;font-size:14px">${s[0]?`Bugün ${s[2]}'a kadar açık.`:s[1]+' Kapıdan dönmeyin, randevunuzu şimdi alın.'}</p><button class="btn w s" data-a="randevu:Muayene">${ic('cal')} Online randevu al</button></div>
+ <div class="ban k">${ic('sun')}<p><b>Şile'ye tatile mi geldiniz?</b>Kayıt 1 dakika sürer. Aşı bilgilerinizi kendi hekiminizle de paylaşabilirsiniz.</p></div>
+ <div class="bx"><h4>Beni arayın</h4><p class="mute" style="font-size:14px;margin:-4px 0 10px">Numaranızı bırakın, klinik açılınca ilk sizi arasın.</p><form id="cb" style="display:grid;gap:8px"><input class="fld" id="cbN" placeholder="Adınız" required aria-label="Adınız"><input class="fld" id="cbT" placeholder="Telefonunuz" inputmode="tel" required aria-label="Telefon"><input class="fld" id="cbP" placeholder="Hayvanınız ve şikâyet" aria-label="Şikâyet"><button class="btn">Beni arayın</button></form><p id="cbMsg" class="mute" style="font-size:14px;margin:8px 0 0"></p></div>
+ <div class="bx"><h4>WhatsApp asistanı <small>7/24 cevap</small></h4><div class="chips" style="flex-wrap:wrap">${BOT.map((b,i)=>`<button data-a="bot:${i}">${b[0]}</button>`).join('')}</div><div class="wa" id="botBox">${botLog.length?botLog.join(''):'<div class="m">Merhaba, SuVita asistanı burada. Ne sormak istersiniz?</div>'}</div></div>
+ <div class="bx"><h4>Acil durumda</h4><div class="list"><div><span><b>SuVita acil hattı</b><small>${PHONE}</small></span><button class="btn sm" data-a="call">Ara</button></div><div><span><b>En yakın 24 saat açık klinik</b><small>Mesai dışında yol tarifi</small></span><button class="btn sm l" data-a="route">${ic('map')}</button></div></div></div>
+ <div class="bx"><h4>Çalışma saatleri</h4><div class="list">${HRS.map((h,i)=>`<div style="${i===wd?'font-weight:800;color:var(--brand)':''}"><span>${h[0]}</span><span>${h[1]?h[1]+' – '+h[2]:'Kapalı'}</span></div>`).join('')}</div><p class="mute" style="font-size:12.5px;margin:6px 0 0">Saatler örnektir, klinikle teyit edilecek.</p></div>
+ <div class="bx"><h4>Sık sorulanlar</h4>${[['Kısırlaştırmadan sonra kaç gün dinlenmeli?','Genellikle 10–14 gün hareket kısıtlanır ve dikişler kontrol edilir. Hekiminiz duruma göre söyler.'],['Yavru köpeğe ilk aşı ne zaman?','Genelde 6–8 haftalıkken başlanır. Aşı takvimini ilk muayenede birlikte çıkarırız.'],['Mikroçip zorunlu mu?','Türkiye\'de sahipli kedi ve köpekler için mikroçip ve kayıt zorunludur.'],['Kartı kaybedersem ne olur?','Klinikten yenisini alırsınız, eski kart iptal edilir. Bilgileriniz kaybolmaz.']].map(f=>`<details class="faq"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>
+ <div class="bx"><h4>Hizmetler</h4><div class="chips" style="flex-wrap:wrap">${['Aşı','Muayene','Kısırlaştırma','Ameliyat','Mikroçip','Diş bakımı','Laboratuvar','Seyahat belgesi','Pansiyon','Kuaför','Evde ziyaret','Video danışma'].map(x=>`<button data-a="randevu:${x}">${x}</button>`).join('')}</div></div>
+ <div class="bx" style="display:flex;gap:14px;align-items:center"><div class="qr">${qrSvg()}<span class="scan"></span></div><p style="margin:0;font-size:14px"><b>Bu sayfa kapıdaki QR'dan açıldı.</b> Aynı QR camda, masada ve kartvizitte durur.</p></div></div>`;
+}
+function qrSvg(){let s='',r=7;const seed=[0x7f,0x41,0x5d,0x5d,0x5d,0x41,0x7f];let x=1234567;for(let i=0;i<21;i++)for(let j=0;j<21;j++){const f=(a,b)=>a<7&&b<7;let on;if(f(i,j))on=seed[i]>>(6-j)&1;else if(f(i,20-j))on=seed[i]>>j&1;else if(f(20-i,j))on=seed[20-i]>>(6-j)&1;else{x=(x*1103515245+12345)&0x7fffffff;on=(x>>16)&1}if(on)s+=`<rect x="${j}" y="${i}" width="1.02" height="1.02"/>`}return `<svg viewBox="0 0 21 21" width="104" height="104" fill="#0f2a2c">${s}</svg>`}
+/* ---------- clinic ---------- */
+const APPTS=[['09:30','Pamuk','Yatan hasta kontrolü'],['10:15','Zeytin','Aşı · dış parazit'],['11:00','Duman','Muayene · ön görüşme formu dolu'],['14:00','Karamel','Kısırlaştırma'],['15:30','Badem','Video danışma'],['17:00','Cips','Kontrol röntgeni']];
+const CALLS=[['Elif T.','Kedim kusuyor','08:42'],['Burak S.','Yavru aşı takvimi','dün 21:15'],['Selin A.','Pansiyon fiyatı','dün 19:50']];
+const PATS=[['cips','Cips','Golden Retriever','Ayşe K.','Kırık takibi, 8. hafta'],['pamuk','Pamuk','Van kedisi','Ayşe K.','Yatıyor, böbrek taşı'],['','Zeytin','Beagle','Can D.','Aşı '+fd(5)],['','Duman','British Shorthair','Elif T.','Muayene bugün'],['','Karamel','Kırma','Deniz Y.','Kısırlaştırma bugün'],['','Badem','Pomeranian','Selin A.','Diş taşı'],['','Mırmır','Tekir','Ali R.','Karma aşı '+fd(3)]];
+let patQ='',patSel=0;
+function kTop(title,sub){return `<div class="top" style="padding-bottom:30px"><p>${sub}</p><h3 style="font-size:26px;margin-top:2px">${title}</h3></div>`}
+function scrBugun(){
+ return `<div class="pg">${kTop('Günaydın Cihan Hoca, Özlem Hanım',NOW.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'}))}
+ <div class="tiles" style="margin-top:-18px;position:relative"><div><b>6</b><span>bugünkü randevu</span></div><div><b>1</b><span>yatan hasta</span></div><div><b>${CALLS.length-S.called.size}</b><span>"beni arayın" talebi</span></div><div><b>14</b><span>bu hafta yaklaşan aşı</span></div></div>
+ <a class="ban k" href="index.html" style="text-decoration:none;color:inherit">${ic('home')}<p><b>Akıllı takip merkezi</b>Geciken işler, sorumlu devri, aile okudu onayı, yeni randevu ve katkı raporu ayrı ekranda. Açmak için dokunun.</p></a>
+ <div class="bx"><h4>Yatan hasta: Pamuk <small>sahibine anında gider</small></h4><div class="chips" style="flex-wrap:wrap">${['Mamasını yedi','Su içti','Serum bitti','Uyuyor, sakin','Yürüdü','Taburcuya hazır'].map(x=>`<button data-a="upd:${x}">${x}</button>`).join('')}</div><ul class="tl" style="margin-top:10px">${S.upd.slice(-3).reverse().map((u,i)=>`<li class="${i===0?'n':'d'}"><b>${esc(u[1])}</b><span class="mute">${esc(u[0])}</span></li>`).join('')}</ul><button class="btn l sm" data-a="go:sahip/ana@pamuk">Sahibin ekranında gör</button></div>
+ <div class="bx"><h4>Bugünün randevuları</h4><div class="list">${APPTS.map(a=>`<div><span><b>${a[0]} · ${a[1]}</b><small>${a[2]}</small></span>${ic('paw')}</div>`).join('')}</div></div>
+ <div class="bx"><h4>Geri arama talepleri <small>kapıdaki QR'dan</small></h4><div class="list">${CALLS.map((c,i)=>`<div><span><b>${c[0]}</b><small>${c[1]} · ${c[2]}</small></span>${S.called.has(i)?'<span class="c o">Arandı</span>':`<button class="btn sm" data-a="called:${i}">Arandı</button>`}</div>`).join('')}</div></div></div>`;
+}
+function scrHasta(){
+ const list=PATS.filter(p=>(p[1]+p[2]+p[3]).toLocaleLowerCase('tr').includes(patQ.toLocaleLowerCase('tr')));
+ const sel=PATS[patSel];
+ return `<div class="pg">${kTop('Hasta kayıtları','1.248 kayıtlı hasta')}
+ <div class="bx lift"><input class="fld" id="patQ" placeholder="Hayvan, sahip ya da ırk ara" value="${esc(patQ)}" aria-label="Hasta ara"><div class="list" style="margin-top:6px">${list.map(p=>{const i=PATS.indexOf(p);return `<div><span><b>${p[1]}</b><small>${p[2]} · ${p[3]}</small></span><button class="btn sm ${i===patSel?'':'l'}" data-a="pat:${i}">${i===patSel?'Açık':'Aç'}</button></div>`}).join('')||'<div><span class="mute">Bu aramayla eşleşen hasta yok. Yeni kayıt eklemek için ekibe söyleyin.</span></div>'}</div></div>
+ <div class="bx"><h4>${sel[1]} <small>${sel[2]}</small></h4><div class="list"><div><span>Sahibi</span><b>${sel[3]}</b></div><div><span>Durum</span><b style="text-align:right">${sel[4]}</b></div><div><span>KVKK açık rıza</span><span class="c o">Alındı</span></div></div>
+ ${sel[0]==='cips'?`<form id="noteF" style="display:grid;gap:8px;margin-top:12px"><label for="noteIn" style="font-weight:800;font-size:14px">Hekim notu ekle</label><textarea class="fld" id="noteIn">Kontrol röntgeni iyi, kemik kaynaması devam ediyor. Yürüyüş 20 dakikaya çıkarılabilir.</textarea><button class="btn">Kaydet ve sahibine göster</button></form><p class="mute" id="noteMsg" style="font-size:13px;margin:8px 0 0">Kaydedince Cips'in ana sayfasındaki "Hekim notları" bölümüne düşer.</p>`:'<p class="mute" style="font-size:14px">Not ekleme demosu Cips için hazırlandı.</p>'}</div></div>`;
+}
+const REMS=[['Cips','Kuduz aşısı',12],['Mırmır','Karma aşı',3],['Zeytin','Dış parazit',5],['Duman','Kuduz aşısı',6],['Karamel','İç parazit',9]];
+const AUTOS=['Aşı ve parazit hatırlatması (7 ve 1 gün önce)','Randevu hatırlatması (1 gün önce)','Ameliyat sonrası soru (1., 3., 7. gün)','Muayene sonrası yorum isteği','Doğum günü kutlaması','Mevsim uyarıları (kene, sıcak çarpması)'];
+function scrHatir(){
+ return `<div class="pg">${kTop('Mesajlar','WhatsApp ve SMS')}
+ <div class="bx lift"><h4>Yaklaşan aşılar <small>${REMS.length} hasta</small></h4><div class="list">${REMS.map((r,i)=>`<div><span><b>${r[0]}</b><small>${r[1]} · ${fd(r[2])}</small></span>${S.remSent.has(i)?'<span class="c o">Gönderildi</span>':`<button class="btn sm" data-a="rem:${i}">Hatırlat</button>`}</div>`).join('')}</div><button class="btn s w" style="margin-top:10px" data-a="remall">Hepsine gönder</button><div class="wa" id="waBox" hidden></div></div>
+ <div class="bx"><h4>Otomatik mesajlar</h4>${AUTOS.map((a,i)=>`<div class="tg"><span style="font-size:14px">${a}</span><button class="sw" aria-pressed="${!!S.auto[i]}" data-a="auto:${i}" aria-label="${a}"></button></div>`).join('')}</div>
+ <div class="bx"><h4>Resmi WhatsApp altyapısı</h4><div class="list"><div><span><b>WhatsApp Business API</b><small>Meta onaylı şablonlar, kliniğin kendi numarası</small></span><span class="c o">Bağlı</span></div><div><span><b>Kişisel WhatsApp'tan toplu mesaj</b><small>Kural ihlali ve numara engeli riski</small></span><span class="c r">Kapalı</span></div><div><span><b>Çok hayvanlı aileler</b><small>Mesajda hangi hayvan ve hangi aşı açıkça yazar</small></span><span class="c o">Açık</span></div></div></div>
+ <div class="bx"><h4>Hazır yanıtlar</h4><div class="list"><div><span><b>Çalışma saatleri</b><small>"Hafta içi 09:00–19:00…"</small></span>${ic('chat')}</div><div><span><b>Adres ve yol tarifi</b><small>"Kumbaba Cd. No:14/1…"</small></span>${ic('map')}</div><div><span><b>Aşı ücretleri</b><small>"Türüne göre değişir…"</small></span>${ic('chat')}</div></div><p class="mute" style="font-size:12.5px;margin:8px 0 0">Mesajlar Meta onaylı şablonlarla, kliniğin WhatsApp Business hesabından gider.</p></div></div>`;
+}
+function scrRapor(){
+ const M=[['Randevu',[38,52,61]],['Hatırlatma',[0,96,140]],['Geri dönen müşteri',[21,34,43]]];
+ return `<div class="pg">${kTop('Aylık rapor','Sistemle ilk üç ay (örnek)')}
+ <div class="tiles" style="margin-top:-18px;position:relative"><div><b>%71</b><span>hatırlatma sonrası gelen</span></div><div><b>−%38</b><span>günlük telefon</span></div><div><b>9</b><span>yeni Google yorumu</span></div><div><b>27</b><span>kapı QR talebi</span></div></div>
+ ${M.map(m=>{const mx=Math.max(...m[1])||1;return `<div class="bx"><h4>${m[0]}</h4><div class="bars" style="height:110px">${m[1].map((v,i)=>`<div><b>${v}</b><i style="--h:${v/mx*100}%;${i===2?'':'opacity:.45'}"></i>${['1. ay','2. ay','3. ay'][i]}</div>`).join('')}</div></div>`}).join('')}
+ <div class="bx calc"><h4>Kazanç hesabı <small>kendi rakamlarınız</small></h4>
+ <label>Ayda unutulan aşı <input id="c1" type="number" value="20" min="0" inputmode="numeric"></label>
+ <label>Ortalama aşı ücreti (TL) <input id="c2" type="number" value="1000" min="0" inputmode="numeric"></label>
+ <label>Gelmeyen randevu / ay <input id="c3" type="number" value="8" min="0" inputmode="numeric"></label>
+ <label>Ortalama muayene (TL) <input id="c4" type="number" value="1000" min="0" inputmode="numeric"></label>
+ <p style="margin:10px 0 0;font-size:14px">Geri kazanılabilecek gelir</p><div class="big" id="cOut"></div><p class="mute" id="cYear" style="margin:0;font-size:14px"></p><p class="mute" style="font-size:12px;margin-top:6px">Varsayılan ücretler bir veteriner hekimler odasının 2026 asgari tarifesinden örnektir (muayene ve kuduz aşısı 1.000 TL). İstanbul odasının güncel tarifesiyle değiştirilmeli; kampanyalar tarifenin altına inemez.</p></div></div>`;
+}
+function scrAyar(){
+ const roles=[['Cihan Yıldırım','Hekim, kurucu',[1,1,1,1]],['Özlem Yıldırım','Kurucu ortak',[1,1,1,1]],['Asistan','',[1,1,0,0]],['Sekreter','',[0,1,0,0]]];
+ return `<div class="pg">${kTop('Ayarlar','SuVita Veteriner Kliniği')}
+ <div class="bx lift"><h4>Marka rengi</h4><div class="sw-row">${['#0b5d63','#1f4e8c','#6b3fa0','#b4442c','#2f7d32','#2b2b2b'].map(c=>`<button style="background:${c}" class="${S.brand===c?'on':''}" data-a="brand:${c}" aria-label="Renk ${c}"></button>`).join('')}</div><p class="mute" style="font-size:13px;margin:10px 0 0">Seçilen renk müşterinin gördüğü bütün ekranlara uygulanır. Logo da kliniğin kendi logosudur.</p></div>
+ <div class="bx"><h4>Personel yetkileri</h4><table class="t"><thead><tr><th>Kişi</th><th>Sağlık</th><th>Randevu</th><th>Rapor</th><th>Ayar</th></tr></thead><tbody>${roles.map(r=>`<tr><td><b>${r[0]}</b>${r[1]?`<br><small class="mute">${r[1]}</small>`:''}</td>${r[2].map(v=>`<td class="${v?'yes':'no'}">${v?'Var':'—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <div class="bx"><h4>Eski kayıtları aktar</h4><p class="mute" style="font-size:14px;margin:0 0 8px">Excel, defter fotoğrafı ya da eski yazılım dışa aktarımı. Kurulumda biz yaparız.</p><div class="prog"><i id="impBar" style="width:${S.imported?100:0}%"></i></div><p id="impTxt" style="font-size:14px;margin:0 0 10px">${S.imported?'1.248 kayıt aktarıldı · 3.912 aşı kaydı · 0 hata':'Hazır'}</p><button class="btn l w" data-a="import">${ic('upload')} hastalar.xlsx dosyasını aktar</button></div>
+ <div class="bx"><h4>Duyuru ve reklam uyumu</h4><div class="list"><div><span><b>Oda kurallarına uygun metin</b><small>Abartılı ifade, garanti ve fiyat kırma yok</small></span><span class="c o">Kontrol</span></div><div><span><b>Asgari ücret tarifesi</b><small>İndirimler tarifenin altına düşmez</small></span><span class="c o">Kontrol</span></div><div><span><b>Hasta fotoğrafı paylaşımı</b><small>Sahibin yazılı izni olmadan yok</small></span><span class="c o">Kontrol</span></div></div><p class="mute" style="font-size:12.5px;margin:8px 0 0">Veteriner hekimlerin duyuru ve reklamları meslek kurallarıyla sınırlıdır. Reklam ve sosyal medya planı yayından önce İstanbul Veteriner Hekimleri Odası kurallarına göre kontrol edilir.</p></div>
+ <div class="bx"><h4>Güvenlik ve KVKK</h4><div class="list"><div><span><b>Son yedek</b><small>Bugün 03:00 · her gece otomatik</small></span><span class="c o">Tamam</span></div><div><span><b>Açık rıza</b><small>Kayıtlı sahiplerin %94'ü onayladı</small></span><span class="c o">%94</span></div><div><span><b>Veri sahipliği</b><small>Veriler kliniğindir, istendiğinde tamamı teslim edilir</small></span>${ic('shield')}</div><div><span><b>Resmi kayıt</b><small>Mikroçip kaydı Bakanlık sisteminde kalır; bu sistem yanında çalışır</small></span>${ic('doc')}</div></div></div></div>`;
+}
+/* ---------- marketing ---------- */
+function scrGoogle(){
+ return `<div class="pg">${kTop('Google','Aramada görünürlük')}
+ <div class="bx lift mock gs"><div class="bar">${ic('search')}<span>şile veteriner</span></div>
+ <div class="ad">Sponsorlu · suvita.vet</div><a href="#" data-a="randevu:Muayene" onclick="return false">SuVita Veteriner Kliniği · Online randevu</a><p style="margin:4px 0 12px">Aşı, muayene, ameliyat. Kumbaba Cd., Şile. 1 dakikada randevu alın.</p>
+ <div style="border:1px solid var(--line);border-radius:14px;padding:12px"><b style="font-size:16px">SuVita Veteriner Kliniği</b><p class="mute" style="margin:2px 0">Veteriner · Kumbaba Cd. No:14/1, Şile</p><p style="margin:2px 0;color:var(--leaf);font-weight:800">Açılış saatleri güncel</p><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><span class="c o">Randevu</span><span class="c o">Yol tarifi</span><span class="c o">Ara</span><span class="c o">Web sitesi</span></div></div></div>
+ <div class="bx"><h4>Yorum yanıtları</h4><div class="note" style="margin-top:0"><b>Örnek yorum</b><br>"Cihan hoca ve ekibi ailemizden oldu."</div><div class="wa"><div class="m me">Güzel sözleriniz için çok teşekkür ederiz. Dostunuzu her zaman bekleriz. SuVita ekibi</div></div><p class="mute" style="font-size:13px;margin:8px 0 0">Her yoruma 24 saat içinde kliniğin diliyle yanıt verilir. Sahte yorum eklenmez.</p></div>
+ <div class="bx"><h4>Reklam planı <small>yerel</small></h4><div class="list"><div><span><b>Anahtar kelimeler</b><small>şile veteriner, şile acil veteriner, şile kedi aşısı</small></span>${ic('ad')}</div><div><span><b>Hedef</b><small>Şile ve 15 km çevresi, yazın tatil bölgeleri</small></span>${ic('map')}</div><div><span><b>Tıklayınca</b><small>Doğrudan randevu sayfası</small></span>${ic('cal')}</div><div><span><b>Bütçe</b><small>Küçük bir test bütçesiyle başlanır, sonuca göre artırılır</small></span>${ic('chart')}</div></div></div></div>`;
+}
+function scrSite(){
+ return `<div class="pg"><div class="mock" style="margin:14px;border-radius:22px">
+ <div style="background:var(--brand);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center"><span style="display:flex;gap:8px;align-items:center"><svg width="28" height="28"><use href="#logo"/></svg><b class="d">SuVita</b></span><span style="font-size:12px">Hizmetler · Ekip · İletişim</span></div>
+ <div style="background:var(--brand);color:#fff;padding:20px 16px 26px"><h3 style="font-size:30px">Şile'de dostlarınız güvende.</h3><p style="color:#d7ece9;font-size:14px">Aşıdan ameliyata, kartla açılan dijital sağlık karnesine kadar.</p><button class="btn s" data-a="randevu:Muayene">Randevu al</button></div>
+ <div style="padding:14px"><b class="d" style="font-size:18px">Hizmetlerimiz</b><div class="qa" style="margin-top:8px">${[['Aşı','bell'],['Muayene','heart'],['Ameliyat','cut'],['Mikroçip','nfc'],['Diş','tooth'],['Laboratuvar','doc'],['Pansiyon','bed'],['Kuaför','brush']].map(x=>`<button>${ic(x[1])}${x[0]}</button>`).join('')}</div>
+ <b class="d" style="font-size:18px;display:block;margin-top:16px">Kedi dostu muayene</b><p style="font-size:14px;margin:4px 0">Kediler köpeklerden ayrı bekler, muayene sakin bir odada ve kısa tutulur.</p>
+ <b class="d" style="font-size:18px;display:block;margin-top:16px">Ekibimiz</b><div class="list"><div><span><b>Cihan Yıldırım</b><small>Veteriner hekim, kurucu</small></span>${ic('user')}</div><div><span><b>Özlem Yıldırım</b><small>Kurucu ortak</small></span>${ic('user')}</div></div>
+ <b class="d" style="font-size:18px;display:block;margin-top:16px">Dijital sağlık karnesi</b><p style="font-size:14px;margin:4px 0">Kartınızı telefonunuza dokundurun, hayvanınızın bütün bilgileri açılsın.</p><button class="btn l sm" data-a="go:sahip/ana">Örneği gör</button>
+ <b class="d" style="font-size:18px;display:block;margin-top:16px">Bize ulaşın</b><p class="mute" style="font-size:14px;margin:4px 0">Kumbaba Cd. No:14/1, Şile · ${PHONE}</p></div></div></div>`;
+}
+function scrInsta(){
+ const posts=[['Kene mevsimi: 5 kontrol noktası','#0b5d63'],["Cips'in iyileşme hikâyesi",'#e3a043'],['Aşı takvimi hatırlatma','#ff6b4a'],['Ekibimizle tanışın','#1c9467'],['Sıcak çarpması belirtileri','#c94f2c'],['Yavru köpek aşı rehberi','#0b5d63'],['Kartınızı sorun: dijital karne','#073b40'],['Kedilerde böbrek sağlığı','#6b8fa3'],['Pansiyon ve kuaför','#e3a043']];
+ return `<div class="pg">${kTop('@suvitaveteriner','Aylık içerik planı')}
+ <div class="bx lift" style="padding:0;overflow:hidden"><div class="ig">${posts.map((p,i)=>`<button style="background:${p[0]===''?'':p[1]}" data-a="post:${i}">${i===1?`<svg viewBox="0 0 200 200" style="width:60%;height:auto;margin:auto;border-radius:12px"><use href="#dog"/></svg>`:''}${p[0]}</button>`).join('')}</div></div>
+ <div class="bx"><h4>Her ay</h4><div class="list"><div><span><b>8–12 paylaşım</b><small>Bilgi, hasta hikâyesi (izinle), ekip, kampanya</small></span>${ic('insta')}</div><div><span><b>Hikâyelerde hatırlatma</b><small>Aşı haftası, mevsim uyarıları</small></span>${ic('bell')}</div><div><span><b>Metinler hazır</b><small>Klinik sadece onaylar</small></span>${ic('pen')}</div></div></div></div>`;
+}
+function scrBaski(){
+ return `<div class="pg">${kTop('Klinik içi baskılar','Dijitali klinikte görünür kılar')}
+ <div class="bx lift"><div class="poster"><b class="d" style="font-size:24px;display:block;position:relative;z-index:1">Kartınızı sorun.</b><p style="margin:6px 0 12px;position:relative;z-index:1;color:#d7ece9">Dostunuzun bütün sağlık bilgileri bir dokunuşla telefonunuzda.</p><div style="display:flex;gap:10px;align-items:center;position:relative;z-index:1"><div class="qr" style="width:84px;height:84px;padding:5px">${qrSvg().replace('width="104" height="104"','width="74" height="74"')}</div><span style="font-size:13px">Okutun, örnek karneyi görün</span></div></div><p class="mute" style="font-size:13px;margin:8px 0 0">Bekleme salonu posteri · A3</p></div>
+ <div class="bx"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+ <div><div style="background:var(--sand);border-radius:16px;aspect-ratio:1;display:grid;place-items:center;padding:10px;text-align:center;color:#0f2a2c"><div><b class="d" style="font-size:16px">Randevu için okutun</b><div style="margin-top:6px">${qrSvg().replace('width="104" height="104"','width="60" height="60"')}</div></div></div><p class="mute" style="font-size:13px;margin:6px 0 0">Masa QR standı</p></div>
+ <div><div style="background:var(--brand);border-radius:16px;aspect-ratio:1.6;display:flex;flex-direction:column;justify-content:space-between;padding:12px;color:#fff"><svg width="30" height="30"><use href="#logo"/></svg><span style="font-size:12px"><b>SuVita</b><br>Cihan Yıldırım<br>${PHONE}</span></div><p class="mute" style="font-size:13px;margin:6px 0 0">Kartvizit</p></div>
+ <div><div style="background:linear-gradient(135deg,#f2b544,#e3953a);border-radius:16px;aspect-ratio:1.6;display:flex;justify-content:space-between;align-items:flex-end;padding:12px;color:#0f2a2c"><b class="d">Cips</b><span style="width:28px;height:28px">${ic('nfc')}</span></div><p class="mute" style="font-size:13px;margin:6px 0 0">NFC sağlık kartı</p></div>
+ <div><div style="aspect-ratio:1.6;display:grid;place-items:center"><div style="width:76px;height:76px;border-radius:50%;background:var(--brand);border:5px solid var(--sand);display:grid;place-items:center;color:#fff;font-family:var(--disp);font-weight:600">Cips</div></div><p class="mute" style="font-size:13px;margin:6px 0 0">NFC künye (tasmaya takılır)</p></div>
+ </div></div>
+ <div class="bx"><h4>Kapı camı etiketi</h4><div style="display:flex;gap:12px;align-items:center"><div class="qr">${qrSvg()}<span class="scan"></span></div><p style="margin:0;font-size:14px">"Kapalıysak okutun: randevu alın ya da numaranızı bırakın." Okutunca kapı sayfası açılır.</p></div><button class="btn l sm" style="margin-top:10px" data-a="go:kapi/x">Kapı sayfasını aç</button></div></div>`;
+}
+function scrAg(){
+ return `<div class="pg">${kTop('Çevre ve topluluk','Şile içinde ağ')}
+ <div class="bx lift"><h4>Yorum isteme <small>muayeneden 2 saat sonra</small></h4><div class="wa"><div class="m">Merhaba Ayşe Hanım, bugün Cips'i getirdiğiniz için teşekkürler. Memnun kaldıysanız Google'da bizi değerlendirir misiniz? Bir dakika sürer. SuVita</div><div class="m me">Tabii, hemen yazıyorum!</div></div></div>
+ <div class="bx"><h4>Mikroçip ve PETVET kampanyası</h4><div class="tiles" style="margin:0"><div><b>37</b><span>kaydı eksik görünen hasta</span></div><div><b>12</b><span>randevu aldı</span></div></div><div class="wa"><div class="m">Merhaba, Pamuk'un mikroçip ve PETVET kaydı sistemimizde görünmüyor. Kayıt zorunludur; 10 dakikalık işlem için randevu alabilirsiniz. SuVita</div></div><p class="mute" style="font-size:12.5px;margin:8px 0 0">Rakamlar örnektir. Kayıt son tarihi ve cezalar Bakanlık duyurularından teyit edilmeli.</p></div>
+ <div class="bx"><h4>Barınak ve sokak hayvanları</h4><div class="tiles" style="margin:0"><div><b>42</b><span>kayıtlı sokak hayvanı</span></div><div><b>17</b><span>gönüllü</span></div></div><div class="list" style="margin-top:8px"><div><span><b>Kumbaba sahil kolonisi</b><small>8 kedi · 3'ünün aşısı ${fd(10)}</small></span><span class="c w">Yaklaşıyor</span></div><div><span><b>Liman köpekleri</b><small>5 köpek · kısırlaştırma tamam</small></span><span class="c o">Tamam</span></div></div><p class="mute" style="font-size:13px;margin:8px 0 0">Gönüllüler sokak hayvanlarını kartla takip eder. Kliniğin sosyal sorumluluğu görünür olur. Rakamlar örnektir.</p></div>
+ <div class="bx"><h4>Çevre işbirlikleri</h4><div class="list"><div><span><b>Pet shop</b><small>Karşılıklı yönlendirme, mama siparişi</small></span>${ic('bag')}</div><div><span><b>Pansiyon</b><small>Aşı belgesi otomatik paylaşılır</small></span>${ic('bed')}</div><div><span><b>Kuaför</b><small>Bakım sonrası klinik kontrol önerisi</small></span>${ic('cut')}</div><div><span><b>Tatil evleri ve oteller</b><small>"Evcil hayvan dostu" misafirlere klinik kartı</small></span>${ic('home')}</div></div></div></div>`;
+}
+
+const SCR={'sahip/ana':scrAna,'sahip/saglik':scrSaglik,'sahip/bakim':scrBakim,'sahip/belge':scrBelge,'sahip/profil':scrProfil,'bulan/x':scrBulan,'kapi/x':scrKapi,'klinik/bugun':scrBugun,'klinik/hasta':scrHasta,'klinik/hatir':scrHatir,'klinik/rapor':scrRapor,'klinik/ayar':scrAyar,'pazar/google':scrGoogle,'pazar/site':scrSite,'pazar/insta':scrInsta,'pazar/baski':scrBaski,'pazar/ag':scrAg};
+const key=()=>S.mode+'/'+(S.scr[S.mode]||'x');
+
+function render(keepScroll){
+ const k=key(),sc=$('#scr'),y=sc.scrollTop;
+ $('#modes').innerHTML=MODES.map(m=>`<button data-a="mode:${m[0]}" class="${m[0]===S.mode?'on':''}">${m[1]}</button>`).join('')+'<a class="mlink" href="index.html">Klinik takip merkezi</a>';
+ const nv=NAVS[S.mode];
+ $('#nav').innerHTML=nv?nv.map(n=>`<button data-a="scr:${n[0]}" class="${S.scr[S.mode]===n[0]?'on':''}">${ic(n[2])}${S.lang==='en'&&S.mode==='sahip'?({ana:'Home',saglik:'Health',bakim:'Care',belge:'Files',profil:'Profile'})[n[0]]:n[1]}</button>`).join(''):'';
+ sc.innerHTML=SCR[k]();
+ sc.scrollTop=keepScroll?y:0;
+ $('#phone').style.setProperty('--brand',S.brand);
+ const e=EXPL[k],fs=FEAT.filter(f=>f[6].split('@')[0]===k),i=ORDER.indexOf(k);
+ $('#explain').innerHTML=`<h2>${e[0]}</h2><p class="lead">${e[1]}</p><ul class="fl">${fs.map(f=>`<li><span class="k">${ic(f[2])}</span><b>${f[3]}</b><span class="w">${f[4]}</span><span class="y"><em>Kurtardığı yük:</em> ${f[5]}</span></li>`).join('')}</ul>
+ <div class="nextbar">${i>0?`<button class="nb g" data-a="step:-1">Önceki ekran</button>`:''}${i<ORDER.length-1?`<button class="nb" data-a="step:1">Sonraki: ${EXPL[ORDER[i+1]][0]}</button>`:`<button class="nb" data-a="topk">Paketleri gör</button>`}</div>`;
+ if(k==='klinik/rapor')calc();
+}
+function go(k){const [m,r]=k.split('/'),[s,pet]=(r||'x').split('@');S.mode=m;if(NAVS[m])S.scr[m]=s;if(pet)S.pet=pet;render();}
+
+const sheet=$('#sheet'),sb=$('#sheetBody');
+function open(h){sb.innerHTML=h+'<button class="btn l w" style="margin-top:14px" data-a="close">Kapat</button>';sheet.classList.add('on');}
+function close(){sheet.classList.remove('on')}
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+function confetti(){const w=$('#screenwrap');for(let i=0;i<40;i++){const c=document.createElement('span');c.className='confetti';c.style.left=Math.random()*100+'%';c.style.background=['#f2b544','#ff6b4a','#1c9467','#0b5d63','#fff'][i%5];c.style.animationDelay=Math.random()*.5+'s';w.appendChild(c);setTimeout(()=>c.remove(),2600)}}
+
+let rv={d:0,s:null,svc:'Muayene',dep:true};
+function randevu(svc){
+ rv={d:0,s:null,svc:svc||'Muayene',dep:true};
+ const days=[];for(let n=1;days.length<5;n++){const d=add(n);if(d.getDay()!==0)days.push(d)}
+ const slots=['09:30','10:15','11:00','14:00','15:30','17:00'];
+ const draw=()=>{open(`<h4 class="d" style="font-size:22px">Randevu al</h4><p class="mute" style="margin:4px 0 10px;font-size:14px">${PETS[S.pet].n} · ${rv.svc}</p>
+ <p style="font-weight:800;font-size:14px;margin:0 0 6px">Hizmet</p><div class="chips">${['Aşı','Muayene','Kontrol','Video danışma','Evde ziyaret','Pansiyon','Kuaför'].map(x=>`<button data-rv="svc:${x}" class="${rv.svc===x?'on':''}">${x}</button>`).join('')}</div>
+ <p style="font-weight:800;font-size:14px;margin:12px 0 6px">Gün</p><div class="chips">${days.map((d,i)=>`<button data-rv="d:${i}" class="${rv.d===i?'on':''}">${d.toLocaleDateString('tr-TR',{weekday:'short',day:'numeric',month:'short'})}</button>`).join('')}</div>
+ <p style="font-weight:800;font-size:14px;margin:12px 0 6px">Saat</p><div class="chips" style="flex-wrap:wrap">${slots.map((s,i)=>i===2?`<button disabled style="opacity:.4;text-decoration:line-through">${s}</button>`:`<button data-rv="s:${s}" class="${rv.s===s?'on':''}">${s}</button>`).join('')}</div>
+ <div class="tg" style="margin-top:8px"><span style="font-size:14px"><b>100 TL kapora öde</b><br><small class="mute">Muayene ücretinden düşülür</small></span><button class="sw" aria-pressed="${rv.dep}" data-rv="dep" aria-label="Kapora"></button></div>
+ <textarea class="fld" placeholder="Şikâyetinizi kısaca yazın (isteğe bağlı)" aria-label="Şikâyet" style="margin-top:8px;min-height:60px"></textarea>
+ <button class="btn w s" style="margin-top:10px" data-rv="ok">Randevuyu onayla</button><p class="mute" id="rvMsg" style="font-size:13px;margin:6px 0 0"></p>`)};
+ draw();
+ sb.onclick=e=>{const b=e.target.closest('[data-rv]');if(!b)return;const [a,v]=b.dataset.rv.split(':');
+  if(a==='svc')rv.svc=v;else if(a==='d')rv.d=+v;else if(a==='s')rv.s=b.dataset.rv.slice(2);else if(a==='dep')rv.dep=!rv.dep;
+  else if(a==='ok'){if(!rv.s){$('#rvMsg').textContent='Önce bir saat seçin.';return}
+   const d=days[rv.d];sb.onclick=null;open(`<div style="text-align:center"><div style="width:72px;height:72px;border-radius:50%;background:var(--leafsoft);color:var(--leaf);display:grid;place-items:center;margin:6px auto 10px;animation:pop .4s ease both"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></div><h4 class="d" style="font-size:22px">Randevunuz alındı</h4><p>${rv.svc} · ${d.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'})}, ${rv.s}</p><p class="mute" style="font-size:14px">${rv.dep?'100 TL kapora alındı. ':''}Bir gün önce WhatsApp'tan hatırlatma gelecek.</p><p class="mute" style="font-size:12px">Demo: gerçek randevu ya da ödeme oluşturulmadı.</p></div>`);return}
+  draw();};
+}
+function sign(){
+ open(`<h4 class="d" style="font-size:22px">Genel muayene ve tedavi onamı</h4><p style="font-size:14px">Hayvanımın muayene ve gerekli tedavilerinin SuVita Veteriner Kliniği tarafından yapılmasını, işlemler hakkında bilgilendirildiğimi onaylıyorum.</p><p style="font-weight:800;font-size:14px;margin:6px 0">Parmağınızla imzalayın</p><canvas id="sig" width="600" height="220"></canvas><div style="display:flex;gap:8px;margin-top:8px"><button class="btn l sm" id="sigClr">Temizle</button><button class="btn sm" id="sigOk" style="flex:1">İmzala ve gönder</button></div>`);
+ const c=$('#sig'),x=c.getContext('2d');x.lineWidth=4;x.lineCap='round';x.strokeStyle=getComputedStyle(document.body).color;let dr=false,drew=false;
+ const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ c.onpointerdown=e=>{dr=true;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...pt(e))};
+ c.onpointermove=e=>{if(!dr)return;x.lineTo(...pt(e));x.stroke();drew=true};
+ c.onpointerup=()=>dr=false;
+ $('#sigClr').onclick=()=>{x.clearRect(0,0,c.width,c.height);drew=false};
+ $('#sigOk').onclick=()=>{if(!drew){toast('Önce imza atın.');return}S.signed=true;close();render(true);toast('Onam imzalandı ve kliniğe gönderildi.')};
+}
+function triage(){
+ const R=[['Nefes almakta zorlanıyor',2],['Durmayan kanama',2],['Zehirli bir şey yedi',2],['Bayıldı ya da nöbet geçirdi',2],['Bir kez kustu',1],['Hafif topallıyor',1],['Kaşınıyor',0],['İştahı biraz az',0]];
+ open(`<h4 class="d" style="font-size:22px">Acil mi, değil mi?</h4><p class="mute" style="font-size:14px">En yakın belirtiyi seçin. Bu bir teşhis değildir.</p><div class="chips" style="flex-wrap:wrap">${R.map((r,i)=>`<button data-tr="${i}">${r[0]}</button>`).join('')}</div><div id="trOut"></div>`);
+ sb.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{const r=R[+b.dataset.tr];sb.querySelectorAll('[data-tr]').forEach(x=>x.classList.toggle('on',x===b));
+  $('#trOut').innerHTML=r[1]===2?`<div class="note" style="border-color:var(--coral);background:var(--coralsoft)"><b>Hemen arayın.</b> Bu belirti acil olabilir. Yola çıkmadan önce kliniği arayın, ekip hazırlansın.</div><button class="btn w" style="margin-top:8px" data-a="call">${ic('phone')} Hemen ara</button>`:r[1]===1?`<div class="note"><b>Bugün ya da yarın muayene önerilir.</b> Durum kötüleşirse hemen arayın.</div><button class="btn s w" style="margin-top:8px" data-a="randevu:Muayene">Randevu al</button>`:`<div class="note"><b>Acil görünmüyor.</b> Birkaç gün sürerse randevu alın. Ön görüşme formuyla fotoğraf gönderebilirsiniz.</div><button class="btn l w" style="margin-top:8px" data-a="preform">Ön görüşme formu</button>`;});
+}
+function calc(){const v=i=>+($('#c'+i)?.value||0);const m=v(1)*v(2)+v(3)*v(4);$('#cOut').textContent=m.toLocaleString('tr-TR')+' TL / ay';$('#cYear').textContent='Yılda yaklaşık '+(m*12).toLocaleString('tr-TR')+' TL'}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const [a,...r]=b.dataset.a.split(':'),v=r.join(':');
+ const acts={
+  mode:()=>{S.mode=v;render()},scr:()=>{S.scr[S.mode]=v;render()},pet:()=>{S.pet=v;if(S.mode!=='sahip'){S.mode='sahip'}render()},
+  go:()=>{go(v);$('#stage').scrollIntoView({behavior:'smooth'})},
+  step:()=>{go(ORDER[ORDER.indexOf(key())+ +v]);if(innerWidth<900)$('#phone').scrollIntoView({behavior:'smooth'})},
+  topk:()=>$('#pk').scrollIntoView({behavior:'smooth'}),
+  randevu:()=>randevu(v),close,
+  call:()=>open(`<h4 class="d" style="font-size:22px">SuVita'yı ara</h4><p><a href="tel:+905356257020" class="d" style="font-size:28px;color:inherit">${PHONE}</a></p><p class="mute" style="font-size:13px">Numara teyit edilecek.</p>`),
+  wa:()=>open(`<h4 class="d" style="font-size:22px">WhatsApp</h4><p>Klinik hattı: <b>${PHONE}</b></p><div class="wa"><div class="m me">Merhaba, Cips'in ilacını yemekle mi vermeliyim?</div><div class="m">Merhaba Ayşe Hanım, evet, antibiyotiği yemekle birlikte verin. Cihan Hoca</div></div><p class="mute" style="font-size:13px">Gerçek kurulumda bu buton doğrudan sohbeti açar.</p>`),
+  med:()=>{S.medDone=true;render(true);toast('Akşam dozu kaydedildi. Yarın 20:00\'de tekrar hatırlatılacak.')},
+  bday:()=>{confetti();toast(PETS[S.pet].n+' için doğum günü hediyesi klinikte ayrıldı!')},
+  mama:()=>open(`<h4 class="d" style="font-size:22px">Klinikten ayırt</h4><p>${PETS[S.pet].foodRows[0][1]}</p><div class="chips"><button class="on">1 çuval</button><button>2 çuval</button></div><p class="mute" style="font-size:14px">Ürün klinikte hazırlanır, hazır olunca WhatsApp'tan haber verilir. Sadakat kartına puan eklenir.</p><button class="btn s w" data-a="mamaok">Ayırt</button>`),
+  mamaok:()=>{close();toast('Mama ayrıldı, hazır olunca haber verilecek.')},
+  preform:()=>open(`<h4 class="d" style="font-size:22px">Ön görüşme formu</h4><p class="mute" style="font-size:14px">Muayeneden önce doldurun, hekim hazırlıklı gelsin.</p><div style="display:grid;gap:8px"><textarea class="fld" placeholder="Şikâyet ne zamandır var, neler gözlemlediniz?" aria-label="Şikâyet"></textarea><div class="chips" style="flex-wrap:wrap"><button>Kusma</button><button>İshal</button><button>İştahsızlık</button><button>Topallama</button><button>Kaşıntı</button></div><button class="btn l" data-a="photo">${ic('upload')} Fotoğraf ya da video ekle</button><button class="btn" data-a="formok">Gönder</button></div>`),
+  formok:()=>{close();toast('Form hekime iletildi.')},
+  photo:()=>$('#photoIn').click(),
+  addpet:()=>toast('Yeni hayvan kaydı klinikte açılır, kartı okutunca buraya eklenir.'),
+  invite:()=>toast('Davet linki WhatsApp ile gönderildi (demo).'),
+  doc:()=>{const d=PETS[S.pet].docs[+v];open(`<h4 class="d" style="font-size:22px">${d[0]}</h4><p class="mute" style="font-size:14px">${fd(d[1])} · SuVita Veteriner Kliniği · Vet. Hek. Cihan Yıldırım</p><div class="note">${d[2]}</div><button class="btn l w" style="margin-top:10px" data-a="pdf">${ic('doc')} PDF indir</button>`)},
+  pdf:()=>toast('Gerçek sistemde PDF iner ve paylaşılabilir.'),
+  travel:()=>{const p=PETS[S.pet];$('#pp').innerHTML=`<div class="passport"><svg viewBox="0 0 200 200">${S.photo[S.pet]?'':`<use href="#${p.sym}"/>`}</svg><div><small>Ad / Tür</small><b>${p.n} · ${p.br}</b><small style="margin-top:6px">Mikroçip</small><b>${p.chip}</b><small style="margin-top:6px">Kuduz aşısı</small><b>Geçerli · ${fd(p.vax.find(x=>x[0].startsWith('Kuduz'))?.[1]||60)}'e kadar</b></div></div><button class="btn l w" style="margin-top:8px" data-a="pdf">PDF indir</button>`;b.remove()},
+  sign,
+  consent:()=>{S.consent[+v]=!S.consent[+v];b.setAttribute('aria-pressed',!!S.consent[+v])},
+  lost:()=>{S.lost=!S.lost;render(true);toast(S.lost?'Kayıp modu açık. Kartı okutan herkes uyarıyı görecek.':'Kayıp modu kapatıldı.')},
+  lang:()=>{S.lang=v;render(true)},
+  po:()=>{const [q,o]=v.split(':');S.postop[q]=o;render(true)},
+  poPhoto:()=>$('#photoIn').click(),
+  poSend:()=>{S.postop.sent=true;render(true);toast(/Kızarık|Akıntı/.test(Object.values(S.postop).join())?'Hekime iletildi, klinik sizi arayacak.':'Hekime iletildi. Geçmiş olsun!')},
+  owner:()=>open(`<h4 class="d" style="font-size:22px">Sahibine haber verildi</h4><p>Cips'in sahibine "Cips bulundu" bildirimi gitti. SuVita da sizi birazdan arayacak.</p><p class="mute" style="font-size:13px">Demo: bildirim gönderilmedi.</p>`),
+  shareloc:()=>toast('Gerçek sistemde bulunduğunuz konum sahibine gönderilir.'),
+  bot:()=>{const q=BOT[+v];botLog.push(`<div class="m me">${q[0]}</div>`);const box=$('#botBox');box.innerHTML=botLog.join('')+'<div class="m dots"><span></span><span></span><span></span></div>';setTimeout(()=>{botLog.push(`<div class="m">${q[1]()}</div>`);if($('#botBox'))$('#botBox').innerHTML=botLog.join('')},900)},
+  route:()=>toast('Mesai dışında en yakın 24 saat açık klinik ve yol tarifi burada açılır.'),
+  upd:()=>{const n=new Date();S.upd.push([n.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}),'Pamuk: '+v.toLocaleLowerCase('tr')+'.']);render(true);toast('Güncelleme Pamuk\'un sahibine gönderildi.')},
+  called:()=>{S.called.add(+v);render(true)},
+  pat:()=>{patSel=+v;render(true)},
+  rem:()=>sendRem([+v]),
+  remall:()=>sendRem(REMS.map((_,i)=>i).filter(i=>!S.remSent.has(i))),
+  auto:()=>{S.auto[+v]=S.auto[+v]?0:1;b.setAttribute('aria-pressed',!!S.auto[+v])},
+  brand:()=>{S.brand=v;render(true)},
+  import:()=>{let n=0;const bar=$('#impBar'),tx=$('#impTxt');b.disabled=true;const iv=setInterval(()=>{n+=Math.ceil(Math.random()*90);if(n>=1248){n=1248;clearInterval(iv);S.imported=true;tx.textContent='1.248 kayıt aktarıldı · 3.912 aşı kaydı · 0 hata'}else tx.textContent=n.toLocaleString('tr-TR')+' / 1.248 kayıt okunuyor…';bar.style.width=n/1248*100+'%'},90)},
+  post:()=>toast('Paylaşım taslağı hazır, klinik onaylayınca yayınlanır.'),
+  refill:()=>{S.refill=true;render(true);toast('Tekrar talebi hekime gitti. Onaylanınca klinikte hazırlanacak.')},
+  triage:()=>triage(),
+  summary:()=>open(`<h4 class="d" style="font-size:22px">Kontrol muayenesi özeti</h4><p class="mute" style="font-size:14px">${fd(-14)} · Vet. Hek. Cihan Yıldırım onayladı</p><div class="note" style="margin-top:0"><b>Ne bulduk?</b><br>Kemik iyi kaynıyor. Karaciğer değeri hafif yüksek, ciddi değil.</div><div class="note"><b>Evde ne yapacaksınız?</b><br>Günde iki kez 15 dakika tasmalı yürüyüş. Merdiven yok.</div><div class="note"><b>Ne zaman tekrar geleceksiniz?</b><br>${fd(7)} kontrol röntgeni.</div><p class="mute" style="font-size:12.5px">Hekim kendi notunu sade dile çevirip onaylamadan sahibine hiçbir şey gitmez.</p>`),
+  invoice:()=>toast('Gerçek sistemde e-arşiv fatura PDF olarak açılır.'),
+  insurance:()=>open(`<h4 class="d" style="font-size:22px">Sigorta belge paketi</h4><p class="mute" style="font-size:14px">Başvuru için gerekenler tek dosyada:</p><div class="list"><div><span>Fatura</span><span class="c o">Hazır</span></div><div><span>Muayene ve tedavi raporu</span><span class="c o">Hazır</span></div><div><span>Mikroçip ve PETVET bilgisi</span><span class="c o">Hazır</span></div><div><span>Aşı karnesi</span><span class="c o">Hazır</span></div></div><button class="btn s w" style="margin-top:10px" data-a="pdf">Paketi indir</button><p class="mute" style="font-size:12.5px">Türkiye'deki evcil hayvan poliçeleri genelde mikroçip ve tamamlanmış aşı şartı arar.</p>`),
+  sitter:()=>open(`<h4 class="d" style="font-size:22px">Bakıcıya erişim</h4><p style="font-size:14px">Bakıcı sadece günlük bakım listesini, mama ve ilaç saatlerini, klinik ve acil numarasını görür.</p><div class="chips"><button>3 gün</button><button class="on">1 hafta</button><button>2 hafta</button></div><div class="note">suvita.vet/b/7KQ2 · ${fd(7)} tarihinde kendiliğinden kapanır</div><button class="btn w" style="margin-top:10px" data-a="sitterok">Linki WhatsApp ile gönder</button>`),
+  sitterok:()=>{close();toast('Bakıcı linki hazır (demo).')},
+  editinfo:()=>open(`<h4 class="d" style="font-size:22px">Bilgilerimi güncelle</h4><div style="display:grid;gap:8px"><input class="fld" value="0532 000 00 00" aria-label="Telefon"><input class="fld" value="Şile, Kumbaba Mah." aria-label="Adres"><input class="fld" placeholder="Acil durumda aranacak kişi" aria-label="Acil kişi"><button class="btn" data-a="editok">Klinik onayına gönder</button></div><p class="mute" style="font-size:12.5px">Örnek bilgiler. Değişiklik klinik onaylayınca kayda geçer.</p>`),
+  editok:()=>{close();toast('Güncelleme kliniğin onayına gönderildi.')},
+  passing:()=>open(`<h4 class="d" style="font-size:22px">Bildirim</h4><p style="font-size:14px">Bu bilgi sadece kliniğe gider. Bildirimden sonra hiçbir aşı ya da kampanya mesajı gönderilmez.</p><div class="list"><div><span><b>Vefat bildirimi</b><small>Tüm hatırlatmalar hemen durur, kayıt arşivlenir</small></span>${ic('heart')}</div><div><span><b>Sahip değişikliği</b><small>Kayıt yeni sahibe aktarılır, PETVET bildirimi hatırlatılır</small></span>${ic('users')}</div></div><p class="mute" style="font-size:12.5px">Demo: hiçbir bildirim gönderilmez.</p>`),
+  poster:()=>open(`<div class="poster" style="text-align:center"><b class="d" style="font-size:30px;display:block;position:relative;z-index:1">KAYIP</b><div style="width:150px;height:150px;margin:10px auto;border-radius:24px;overflow:hidden;position:relative;z-index:1">${av('cips')}</div><b class="d" style="font-size:24px;position:relative;z-index:1">Cips · Golden Retriever</b><p style="color:#d7ece9;position:relative;z-index:1;margin:6px 0 10px">Kumbaba, Şile civarında kayboldu. Görürseniz QR'ı okutun, sahibine haber gitsin.</p><div style="display:inline-block;background:#fff;border-radius:12px;padding:6px;position:relative;z-index:1">${qrSvg().replace('width="104" height="104"','width="90" height="90"')}</div></div><button class="btn s w" style="margin-top:10px" data-a="pdf">Afişi indir</button>`)
+ };
+ if(acts[a]){e.preventDefault();acts[a]()}
+});
+function sendRem(ids){if(!ids.length)return;const box=$('#waBox');box.hidden=false;const r=REMS[ids[0]];
+ box.innerHTML=`<b style="font-size:13px">WhatsApp önizleme · ${ids.length} kişi</b><div class="m dots"><span></span><span></span><span></span></div>`;
+ setTimeout(()=>{ids.forEach(i=>S.remSent.add(i));render(true);const bx=$('#waBox');bx.hidden=false;bx.innerHTML=`<b style="font-size:13px">Gönderildi · ${ids.length} kişi</b><div class="m">Merhaba, ${r[0]}'in ${r[1].toLocaleLowerCase('tr')} tarihi ${fd(r[2])}. Randevu almak için dokunun: suvita.vet/randevu · SuVita Veteriner Kliniği</div><div class="m me">Teşekkürler, randevu aldım.</div>`},1100)}
+
+document.addEventListener('change',e=>{
+ if(e.target.dataset.task!==undefined){const s=S.done[S.pet],i=+e.target.dataset.task;e.target.checked?s.add(i):s.delete(i);render(true)}
+ if(e.target.id==='photoIn'&&e.target.files[0]){if(S.mode==='sahip'&&S.scr.sahip==='saglik'){toast('Fotoğraf hekime eklendi.')}else{S.photo[S.pet]=URL.createObjectURL(e.target.files[0]);render(true);toast('Fotoğraf eklendi.')}e.target.value=''}
+});
+document.addEventListener('input',e=>{if(/^c[1-4]$/.test(e.target.id))calc();if(e.target.id==='patQ'){patQ=e.target.value;const pos=e.target.selectionStart;render(true);const n=$('#patQ');n.focus();n.setSelectionRange(pos,pos)}});
+document.addEventListener('submit',e=>{
+ e.preventDefault();const id=e.target.id;
+ if(id==='otp'){if($('#otpIn').value==='1234'){$('#otpMsg').textContent='Doğrulandı, karne açılıyor…';setTimeout(()=>go('sahip/saglik@cips'),700)}else $('#otpMsg').textContent='Kod hatalı. Sahibinin telefonuna gelen 4 haneli kodu girin (demo: 1234).'}
+ if(id==='cb'){$('#cbMsg').textContent='Teşekkürler '+$('#cbN').value+', klinik açılınca sizi arayacak. Talebiniz panele düştü.';CALLS.unshift([$('#cbN').value,$('#cbP').value||'Geri arama',NOW.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})]);S.called=new Set([...S.called].map(i=>i+1));e.target.reset()}
+ if(id==='noteF'){const v=$('#noteIn').value.trim();if(!v)return;S.notes.unshift([0,v]);$('#noteMsg').innerHTML='Kaydedildi ve Cips\'in sayfasına düştü. <button class="btn sm l" data-a="go:sahip/ana@cips">Sahibin ekranında gör</button>'}
+});
+sheet.addEventListener('click',e=>{if(e.target===sheet)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+const tick=()=>{$('#clock').textContent=new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,30000);
+
+/* features list + packages */
+$('#groups').innerHTML=Object.keys(GROUPS).map(g=>{const fs=FEAT.filter(f=>f[0]===g);return `<div class="grp"><h3>${GROUPS[g]} <span>${fs.length} özellik</span></h3><div class="rows"><div class="hd"><span></span><span>Özellik</span><span>Ne işe yarar</span><span>Hangi yükten kurtarır</span><span></span></div>${fs.map(f=>`<div><span class="k">${ic(f[2])}</span><b>${f[3]}</b><span class="w">${f[4]}</span><span class="y">${f[5]}</span><button data-a="go:${f[6]}">Göster</button></div>`).join('')}</div></div>`}).join('');
+const PK=[['Başlangıç','15.000–20.000 TL','Dijitalde görünür olmak için',['Tanıtım sitesi','Google işletme profili kurulumu','WhatsApp Business düzeni ve hazır yanıtlar','Kapıdaki QR ve "beni arayın"','Poster ve masa QR standı'],''],
+['Dijital klinik','35.000–50.000 TL','Önerilen: asıl fark yaratan paket',['Başlangıç paketindeki her şey','Online randevu ve kapora','Dijital sağlık karnesi ve NFC altyapısı','Klinik paneli ve hekim notları','Aşı, ilaç ve ameliyat sonrası hatırlatmalar','PETVET, pasaport ve e-reçete bilgisi karnede','Akıllı takip merkezi','Eski kayıtların aktarımı','Personel eğitimi'],'hi'],
+['Tam paket','50.000–70.000 TL','Yeni müşteri de getiren paket',['Dijital klinik paketindeki her şey','Google reklam kurulumu','İlk ay Instagram içerikleri','100 adet NFC kart','Barınak modülü ve işbirliği ağı','Mikroçip ve PETVET kayıt kampanyası','Aylık rapor şablonu'],'']];
+$('#pks').innerHTML=PK.map(p=>`<div class="pk ${p[4]}"><h3>${p[0]}</h3><div class="pr">${p[1]}</div><div class="sub">${p[2]} · tek seferlik</div><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><div class="inc">İlk ay ücretsiz destek dahil</div></div>`).join('');
+
+$('#fc').textContent=FEAT.length;
+render();
+}
+</script>
+</body>
+</html>
